@@ -1,0 +1,1312 @@
+record_type,run_id,case_id,phase,candidate_model,responding_model,date_utc,effort,response_text
+run,reconstruct/opus/cyc-atmospheres,cyc-atmospheres,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(implies (isa ?PLANET Planet) (thereExists ?ATM (and (isa ?ATM PlanetaryAtmosphere) (covers ?ATM ?PLANET))))""]}"
+run,reconstruct/opus/cyc-bottle,cyc-bottle,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$Bottle #$ExistingObjectType)"", ""(#$genls #$Bottle #$Container)"", ""(#$genls #$Bottle #$PortableContainer)"", ""(#$genls #$Bottle #$ContainerArtifact)"", ""(#$comment #$Bottle \""The collection of bottles: rigid containers, typically of glass or plastic, with a narrow neck and mouth, used for holding liquids.\"")"", ""(#$relationAllExists #$physicalParts #$Bottle #$BottleNeck)""]}"
+run,reconstruct/opus/cyc-buying,cyc-buying,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$Buying #$Collection)"", ""(#$genls #$Buying #$CommercialActivity)"", ""(#$genls #$Buying #$ExchangeOfUserRights)"", ""(#$isa #$buyer #$ActorSlot)"", ""(#$implies (#$isa ?EVENT #$Buying) (#$thereExists ?AGENT (#$buyer ?EVENT ?AGENT)))"", ""(#$implies (#$isa ?EVENT #$Buying) (#$thereExists ?THING (#$objectPaidFor ?EVENT ?THING)))""]}"
+run,reconstruct/opus/cyc-cat,cyc-cat,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(isa #$Cat #$BiologicalSpecies)"", ""(genls #$Cat #$FelidaeFamily)"", ""(genls #$Cat #$Mammal)"", ""(isa #$Cat #$OrganismClassificationType)"", ""(genls #$DomesticCat #$Cat)"", ""(comment #$Cat \""The collection of all house cats, Felis catus (Felis silvestris catus), whether domestic or feral.\"")""]}"
+run,reconstruct/opus/cyc-cat-animal,cyc-cat-animal,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$genls #$Cat #$Animal)"", ""(#$implies (#$isa ?X #$Cat) (#$isa ?X #$Animal))""]}"
+run,reconstruct/opus/cyc-cityofparisfrance,cyc-cityofparisfrance,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$CityOfParisFrance #$City)"", ""(#$isa #$CityOfParisFrance #$CapitalCityOfRegion)"", ""(#$isa #$France #$IndependentCountry)"", ""(#$geographicalSubRegions #$France #$CityOfParisFrance)"", ""(#$capitalCity #$France #$CityOfParisFrance)"", ""(#$countryOfCity #$CityOfParisFrance #$France)""]}"
+run,reconstruct/opus/cyc-container,cyc-container,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(isa #$Container #$ExistingObjectType)"", ""(genls #$Container #$PartiallyTangible)"", ""(genls #$Container #$SolidTangibleThing)"", ""(genls #$Container #$Artifact)"", ""(comment #$Container \""The collection of objects that are designed or able to hold other things inside them, such as boxes, bottles, bags and jars.\"")"", ""(genls #$Box-Container #$Container)""]}"
+run,reconstruct/opus/cyc-covers_generic,cyc-covers_generic,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$covers #$BinaryPredicate)"", ""(#$isa #$covers #$SpatialPredicate)"", ""(#$arg1Isa #$covers #$PartiallyTangible)"", ""(#$arg2Isa #$covers #$PartiallyTangible)"", ""(#$genlPreds #$covers #$touches)"", ""(#$comment #$covers \""(#$covers COVER OBJ) means that COVER physically covers OBJ, at least partly overlying or enclosing its surface.\"")""]}"
+run,reconstruct/opus/cyc-daughter,cyc-daughter,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(isa ?P Person) (isa ?D Person) (daughterOf ?D ?P) (isa ?E WalkingEvent) (performedBy ?E ?D) (firstOccurrenceOfTypeFor ?E ?D) (isa ?W VisualPerception) (perceiver ?W ?P) (perceivedEvent ?W ?E)"", ""(genls FirstStepByInfant DevelopmentalMilestoneEvent)"", ""(implies (and (isa ?E DevelopmentalMilestoneEvent) (performedBy ?E ?CHILD) (parents ?CHILD ?PARENT)) (desires ?PARENT (occurrence ?E)))"", ""(implies (and (desires ?AGENT (occurrence ?E)) (isa ?W VisualPerception) (perceiver ?W ?AGENT) (perceivedEvent ?W ?E)) (feelsEmotion ?AGENT Joy High))"", ""(implies (and (isa ?E DevelopmentalMilestoneEvent) (performedBy ?E ?CHILD) (parents ?CHILD ?PARENT) (perceiver ?W ?PARENT) (perceivedEvent ?W ?E)) (feelsEmotion ?PARENT Pride High))"", ""(implies (and (isa ?AGENT Person) (feelsEmotion ?AGENT Joy High)) (behaviorCapable ?AGENT Smiling-FacialExpression))"", ""(implies (and (isa ?AGENT Person) (feelsEmotion ?AGENT Joy High) (not (intendsToConceal ?AGENT Joy))) (performs ?AGENT Smiling-FacialExpression))"", ""(implies (and (isa ?AGENT Person) (feelsEmotion ?AGENT ?EMOTION High) (isa ?EMOTION PositiveEmotion)) (unlikely (intendsToConceal ?AGENT ?EMOTION)))""], ""chain"": [""1. The person is a parent of the daughter, and the daughter is taking her very first step, which the person sees directly."", ""2. A child's first independent step is a recognised developmental milestone (FirstStepByInfant is a kind of DevelopmentalMilestoneEvent)."", ""3. By default, parents want their children to reach developmental milestones, so the person desires this event to happen."", ""4. Seeing an event one strongly desires actually happen produces strong joy, so the person feels intense joy at that moment."", ""5. Witnessing one's own child achieve a milestone also produces pride, reinforcing the positive emotional state."", ""6. Joy and pride are positive emotions, and there is normally no reason to hide positive emotions in a family moment like this, so concealment is unlikely."", ""7. A person who feels strong joy and is not trying to hide it typically shows it with a smile."", ""8. Therefore, by default, yes: the person is very likely smiling, because seeing their daughter's first step fulfils a strong parental desire and triggers joy and pride that are naturally expressed as a smile. This is a defeasible default; it could be overridden by, for example, the child falling and getting hurt, the person being absorbed in readying to catch her, or tears of emotion taking the place of a smile.""]}"
+run,reconstruct/opus/cyc-eatingevent,cyc-eatingevent,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$EatingEvent #$ScriptType)"", ""(#$isa #$EatingEvent #$TemporalObjectType)"", ""(#$genls #$EatingEvent #$Ingesting)"", ""(#$genls #$EatingEvent #$PhysiologicalProcess)"", ""(#$comment #$EatingEvent \""The collection of events in which an animal takes food into its body through its mouth.\"")"", ""(#$implies (#$isa ?EAT #$EatingEvent) (#$thereExists ?FOOD (#$and (#$isa ?FOOD #$FoodAndDrink) (#$objectOfStateChange ?EAT ?FOOD))))""]}"
+run,reconstruct/opus/cyc-nero,cyc-nero,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$NeroTheCat #$DomesticCat)""]}"
+run,reconstruct/opus/cyc-planet,cyc-planet,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$Planet #$ExistingObjectType)"", ""(#$genls #$Planet #$CelestialBody)"", ""(#$genls #$Planet #$NaturalTangibleStuff-Object)"", ""(#$isa #$PlanetEarth #$Planet)"", ""(#$isa #$PlanetMars #$Planet)"", ""(#$comment #$Planet \""The collection of all planets: large celestial bodies that orbit a star and are massive enough to be rounded by their own gravity.\"")""]}"
+run,reconstruct/opus/cyc-spoon,cyc-spoon,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$Spoon #$ExistingObjectType)"", ""(#$genls #$Spoon #$EatingUtensil)"", ""(#$genls #$Spoon #$Container)"", ""(#$isa #$Spoon #$ArtifactTypeByFunction)"", ""(#$comment #$Spoon \""The collection of spoons: hand-held utensils consisting of a small shallow bowl attached to a handle, used for eating, stirring, and serving food.\"")"", ""(#$relationAllExists #$physicalParts #$Spoon #$Handle)""]}"
+run,reconstruct/opus/cyc-suitcase,cyc-suitcase,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""assertions"": [""(#$isa #$Suitcase #$ExistingObjectType)"", ""(#$genls #$Suitcase #$Luggage)"", ""(#$genls #$Suitcase #$Container-Portable)"", ""(#$genls #$Suitcase #$ContainerProduct)"", ""(#$relationAllExists #$physicalParts #$Suitcase #$Handle)"", ""(#$comment #$Suitcase \""The collection of portable, rectangular, closable cases with a handle, used for carrying clothes and other personal belongings when travelling.\"")""]}"
+run,reconstruct/opus/fn-cause_motion,fn-cause_motion,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""definition"": ""An Agent (or a non-agentive Cause) causes a Theme to undergo directed motion. The motion can be described in terms of a Source, a Path, a Goal, or an Area within which it takes place. Different lexical units emphasize different parts of the trajectory, and any given use usually leaves some of the Source, Path or Goal implicit. Unlike Placing, the motion does not have to be completed, though particular sentences may highlight the Goal. The frame is broad and covers several kinds of caused motion, such as throwing, pushing and pulling."", ""core"": [""Agent"", ""Cause"", ""Theme"", ""Source"", ""Path"", ""Goal"", ""Area""], ""non_core"": [""Degree"", ""Depictive"", ""Distance"", ""Duration"", ""Explanation"", ""Initial_state"", ""Instrument"", ""Manner"", ""Means"", ""Path_shape"", ""Place"", ""Purpose"", ""Result"", ""Speed"", ""Time"", ""Frequency"", ""Containing_event""]}"
+run,reconstruct/opus/fn-commerce_buy,fn-commerce_buy,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"```json
+{""definition"": ""These are words describing a basic commercial transaction involving a Buyer and a Seller exchanging Money and Goods, taking the perspective of the Buyer. The words vary individually in the patterns of frame element realization they allow. For example, the typical pattern for the verb BUY: Buyer buys Goods from Seller for Money. (Frame: Commerce_buy)"", ""core"": [""Buyer"", ""Goods""], ""non_core"": [""Seller"", ""Money"", ""Recipient"", ""Purpose"", ""Purpose_of_goods"", ""Imposed_purpose"", ""Reason"", ""Explanation"", ""Means"", ""Manner"", ""Place"", ""Time"", ""Rate"", ""Unit"", ""Period_of_iterations""]}
+```"
+run,reconstruct/opus/fn-containing,fn-containing,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""definition"": ""A Container holds within its physical boundaries the Contents."", ""core"": [""Container"", ""Contents""], ""non_core"": [""Degree"", ""Depictive"", ""Manner"", ""Place"", ""Time"", ""Duration""]}"
+run,reconstruct/opus/fn-placing,fn-placing,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""definition"": ""Generally without overall (translational) motion, an Agent places a Theme at a location, the Goal, which is profiled. In this frame, the Theme is under the control of the Agent at the time of its arrival at the Goal. Alternatively, a Cause (a non-agentive force or event) may bring about the placement of the Theme at the Goal."", ""core"": [""Agent"", ""Cause"", ""Goal"", ""Theme""], ""non_core"": [""Area"", ""Degree"", ""Depictive"", ""Duration"", ""Explanation"", ""Manner"", ""Means"", ""Path"", ""Place"", ""Purpose"", ""Result"", ""Time"", ""Instrument"", ""Particular_iteration"", ""Frequency""]}"
+run,reconstruct/opus/wn-bank,wn-bank,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"```json
+{""senses"":[{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""sloping land (especially the slope beside a body of water)"",""hypernyms"":[""slope"",""incline"",""side""]},{""pos"":""n"",""synonyms"":[""depository financial institution"",""bank"",""banking concern"",""banking company""],""gloss"":""a financial institution that accepts deposits and channels the money into lending activities"",""hypernyms"":[""financial institution"",""financial organization"",""financial organisation""]},{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""a long ridge or pile"",""hypernyms"":[""ridge""]},{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""an arrangement of similar objects in a row or in tiers"",""hypernyms"":[""array""]},{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""a supply or stock held in reserve for future use (especially in emergencies)"",""hypernyms"":[""reserve"",""backlog"",""stockpile""]},{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""the funds held by a gambling house or the dealer in some gambling games"",""hypernyms"":[""funds"",""finances"",""monetary resource"",""cash in hand"",""pecuniary resource""]},{""pos"":""n"",""synonyms"":[""bank"",""cant"",""camber""],""gloss"":""a slope in the turn of a road or track; the outside is higher than the inside in order to reduce the effects of centrifugal force"",""hypernyms"":[""slope"",""incline"",""side""]},{""pos"":""n"",""synonyms"":[""savings bank"",""coin bank"",""money box"",""bank""],""gloss"":""a container (usually with a slot in the top) for keeping money at home"",""hypernyms"":[""container""]},{""pos"":""n"",""synonyms"":[""bank"",""bank building""],""gloss"":""a building in which the business of banking transacted"",""hypernyms"":[""depository"",""deposit"",""depositary"",""repository""]},{""pos"":""n"",""synonyms"":[""bank""],""gloss"":""a flight maneuver; aircraft tips laterally about its longitudinal axis (especially in turning)"",""hypernyms"":[""flight maneuver"",""airplane maneuver""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""tip laterally"",""hypernyms"":[""tip"",""tilt"",""slant"",""angle""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""enclose with a bank"",""hypernyms"":[""enclose"",""close in"",""inclose"",""shut in""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""do business with a bank or keep an account at a bank"",""hypernyms"":[""transact"",""deal""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""act as the banker in a game or in gambling"",""hypernyms"":[""work""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""be in the banking business"",""hypernyms"":[""work""]},{""pos"":""v"",""synonyms"":[""deposit"",""bank""],""gloss"":""put into a bank account"",""hypernyms"":[""give""]},{""pos"":""v"",""synonyms"":[""bank""],""gloss"":""cover with ashes so to control the rate of burning"",""hypernyms"":[""cover""]},{""pos"":""v"",""synonyms"":[""trust"",""swear"",""rely"",""bank""],""gloss"":""have confidence or faith in"",""hypernyms"":[""believe""]}]}
+```"
+run,reconstruct/opus/wn-fit,wn-fit,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"```json
+{""senses"":[{""pos"":""n"",""synonyms"":[""fit"",""tantrum"",""scene"",""conniption""],""gloss"":""a display of bad temper; \""he had a fit\""; \""she threw a tantrum\""; \""he made a scene\"""",""hypernyms"":[""bad temper"",""ill temper""]},{""pos"":""n"",""synonyms"":[""fit"",""paroxysm"",""convulsion""],""gloss"":""a sudden uncontrollable attack; \""a paroxysm of giggling\""; \""a fit of coughing\""; \""convulsions of laughter\"""",""hypernyms"":[""attack""]},{""pos"":""n"",""synonyms"":[""fit""],""gloss"":""the manner in which something fits; \""I admired the fit of her coat\"""",""hypernyms"":[""suitability"",""suitableness""]},{""pos"":""n"",""synonyms"":[""burst"",""fit""],""gloss"":""a sudden flurry of activity (often for no obvious reason); \""a burst of applause\""; \""a fit of housecleaning\"""",""hypernyms"":[""activity""]},{""pos"":""v"",""synonyms"":[""suit"",""accommodate"",""fit""],""gloss"":""be agreeable or acceptable to; \""This suits my needs\"""",""hypernyms"":[""be""]},{""pos"":""v"",""synonyms"":[""fit"",""conform to"",""meet""],""gloss"":""satisfy a condition or restriction; \""Does this paper meet the requirements?\"""",""hypernyms"":[""satisfy"",""fulfill"",""fulfil"",""live up to""]},{""pos"":""v"",""synonyms"":[""fit"",""go""],""gloss"":""be the right size or shape; fit correctly or as desired; \""This piece won't fit into the puzzle\"""",""hypernyms"":[""be""]},{""pos"":""v"",""synonyms"":[""match"",""fit"",""correspond"",""check"",""jibe"",""gibe"",""tally"",""agree""],""gloss"":""be compatible, similar or consistent; coincide in their characteristics; \""The two stories don't agree in many details\""; \""The handwriting checks with the signature on the check\"""",""hypernyms"":[""be""]},{""pos"":""v"",""synonyms"":[""equip"",""fit"",""fit out"",""outfit""],""gloss"":""provide with (something) usually for a specific purpose; \""The expedition was equipped with proper clothing, food, and other necessities\"""",""hypernyms"":[""provide"",""supply"",""render"",""furnish""]},{""pos"":""v"",""synonyms"":[""fit""],""gloss"":""make fit; \""fit a dress\""; \""He fitted the key into the lock\"""",""hypernyms"":[""adjust"",""conform"",""adapt""]},{""pos"":""v"",""synonyms"":[""fit""],""gloss"":""insert or adjust several objects or people; \""Can you fit the toy into the box?\""; \""This man can't fit himself into our work environment\"""",""hypernyms"":[""insert"",""infix"",""enter"",""introduce""]},{""pos"":""v"",""synonyms"":[""fit"",""prepare""],""gloss"":""make fit or prepared; \""Your education qualifies you for this job\"""",""hypernyms"":[""enable""]},{""pos"":""v"",""synonyms"":[""fit""],""gloss"":""conform to some shape or size; \""How does this shirt fit?\"""",""hypernyms"":[""conform""]},{""pos"":""a"",""synonyms"":[""fit""],""gloss"":""meeting adequate standards for a purpose; \""a fit subject for discussion\""; \""it is fit and proper that you be there\""; \""water fit to drink\"""",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""fit""],""gloss"":""physically and mentally sound or healthy; \""felt relaxed and fit after their holiday\""; \""keeps fit with diet and exercise\"""",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""fit"",""primed""],""gloss"":""(usually followed by `to' or `for') on the point of or strongly disposed; \""in no fit state to continue\""; \""fit to be tied\""; \""primed for a fight\"""",""hypernyms"":[]}]}
+```"
+run,reconstruct/opus/wn-light,wn-light,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""senses"":[{""pos"":""n"",""synonyms"":[""light"",""visible light"",""visible radiation""],""gloss"":""(physics) electromagnetic radiation that can produce a visual sensation"",""hypernyms"":[""electromagnetic radiation"",""electromagnetic wave"",""nonparticulate radiation""]},{""pos"":""n"",""synonyms"":[""light"",""light source""],""gloss"":""any device serving as a source of illumination"",""hypernyms"":[""source of illumination""]},{""pos"":""n"",""synonyms"":[""light""],""gloss"":""a particular perspective or aspect of a situation"",""hypernyms"":[""position"",""view"",""perspective""]},{""pos"":""n"",""synonyms"":[""luminosity"",""brightness"",""brightness level"",""luminance"",""luminousness"",""light""],""gloss"":""the quality of being luminous; emitting or reflecting light"",""hypernyms"":[""physical property""]},{""pos"":""n"",""synonyms"":[""light""],""gloss"":""an illuminated area"",""hypernyms"":[""illumination""]},{""pos"":""n"",""synonyms"":[""light"",""illumination""],""gloss"":""a condition of spiritual awareness; divine illumination"",""hypernyms"":[""condition"",""status""]},{""pos"":""n"",""synonyms"":[""light"",""lightness""],""gloss"":""the visual effect of illumination on objects or scenes as created in pictures"",""hypernyms"":[""visual property""]},{""pos"":""n"",""synonyms"":[""light""],""gloss"":""a person regarded very fondly"",""hypernyms"":[""person"",""individual"",""someone"",""somebody"",""mortal"",""soul""]},{""pos"":""n"",""synonyms"":[""light""],""gloss"":""having abundant light or illumination"",""hypernyms"":[""illumination""]},{""pos"":""n"",""synonyms"":[""light""],""gloss"":""mental understanding as an enlightening experience"",""hypernyms"":[""understanding"",""apprehension"",""discernment"",""savvy""]},{""pos"":""n"",""synonyms"":[""sparkle"",""twinkle"",""spark"",""light""],""gloss"":""merriment expressed by a brightness or gleam or animation of countenance"",""hypernyms"":[""expression"",""look"",""aspect"",""facial expression"",""face""]},{""pos"":""n"",""synonyms"":[""public eye"",""light""],""gloss"":""public awareness"",""hypernyms"":[""awareness"",""consciousness"",""cognizance"",""cognisance"",""knowingness""]},{""pos"":""n"",""synonyms"":[""lighter"",""light"",""igniter"",""ignitor""],""gloss"":""a device for lighting or igniting fuel or charges or fires"",""hypernyms"":[""device""]},{""pos"":""n"",""synonyms"":[""Inner Light"",""Light"",""Light Within"",""Christ Within""],""gloss"":""(Quakerism) the divine presence in each person that guides them"",""hypernyms"":[""divine guidance"",""inspiration""]},{""pos"":""v"",""synonyms"":[""light"",""illume"",""illumine"",""light up"",""illuminate""],""gloss"":""make lighter or brighter"",""hypernyms"":[""change"",""alter"",""modify""]},{""pos"":""v"",""synonyms"":[""light"",""ignite""],""gloss"":""cause to start burning; subject to fire or great heat"",""hypernyms"":[""burn"",""combust""]},{""pos"":""v"",""synonyms"":[""alight"",""light"",""perch""],""gloss"":""settle or come to rest"",""hypernyms"":[""descend"",""fall"",""go down"",""come down""]},{""pos"":""v"",""synonyms"":[""fall"",""light""],""gloss"":""fall to somebody by assignment or lot"",""hypernyms"":[""devolve"",""deliver"",""return"",""pass""]},{""pos"":""v"",""synonyms"":[""light up"",""fire up"",""light""],""gloss"":""begin to smoke"",""hypernyms"":[""smoke""]},{""pos"":""v"",""synonyms"":[""light""],""gloss"":""alight from (a horse); dismount"",""hypernyms"":[""get off"",""alight""]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""of comparatively little physical weight or density"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""(used of color) having a relatively small amount of coloring agent"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""characterized by or emitting light"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""psychologically light; especially free from sadness or troubles"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""(used of vowels or syllables) pronounced with little or no stress"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""easily assimilated in the alimentary canal; not rich or heavily seasoned"",""hypernyms"":[]},{""pos"":""a"",""synonyms"":[""light""],""gloss"":""(of sound or color) free from anything that darkens or obscures"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""not great in degree or quantity or number"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""of the military or industry; using (or being) relatively small or light arms or equipment"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""of little intensity or power or force"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""intended primarily as entertainment; not serious or profound"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""designed for ease of movement or to carry little weight"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""demanding little effort; not burdensome"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light"",""lightsome"",""tripping""],""gloss"":""moving easily and quickly; nimble"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""(of soil) loose and large-grained in consistency"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""(of sleep) easily disturbed"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""weighing less than the correct or legal or full amount, often deliberately so"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light"",""lite"",""low-cal"",""calorie-free""],""gloss"":""having relatively few calories"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""consuming or using little; moderate in consumption"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light""],""gloss"":""silly or trivial; lacking seriousness"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""easy"",""light"",""loose"",""promiscuous"",""sluttish"",""wanton""],""gloss"":""casual and unrestrained in sexual behavior"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""faint"",""light"",""swooning"",""light-headed"",""lightheaded""],""gloss"":""weak and likely to lose consciousness"",""hypernyms"":[]},{""pos"":""s"",""synonyms"":[""light"",""light-headed"",""lightheaded"",""giddy"",""dizzy"",""woozy"",""vertiginous""],""gloss"":""having or causing a whirling sensation; mentally confused"",""hypernyms"":[]},{""pos"":""r"",""synonyms"":[""lightly"",""light""],""gloss"":""with few burdens"",""hypernyms"":[]}]}"
+run,reconstruct/opus/wn-run,wn-run,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"```json
+{""senses"":[
+{""pos"":""n"",""synonyms"":[""run"",""tally""],""gloss"":""a score in baseball made by a runner touching all four bases safely"",""hypernyms"":[""score""]},
+{""pos"":""n"",""synonyms"":[""test"",""trial"",""run""],""gloss"":""the act of testing something"",""hypernyms"":[""attempt"",""effort"",""endeavor"",""endeavour"",""try""]},
+{""pos"":""n"",""synonyms"":[""footrace"",""foot race"",""run""],""gloss"":""a race run on foot"",""hypernyms"":[""race""]},
+{""pos"":""n"",""synonyms"":[""streak"",""run""],""gloss"":""an unbroken series of events"",""hypernyms"":[""succession""]},
+{""pos"":""n"",""synonyms"":[""run"",""running"",""running play"",""running game""],""gloss"":""(American football) a play in which a player attempts to carry the ball through or past the opposing team"",""hypernyms"":[""football play""]},
+{""pos"":""n"",""synonyms"":[""run""],""gloss"":""a regular trip; \""the ship made its run in record time\"""",""hypernyms"":[""trip""]},
+{""pos"":""n"",""synonyms"":[""run"",""running""],""gloss"":""the act of running; traveling on foot at a fast pace"",""hypernyms"":[""locomotion"",""travel""]},
+{""pos"":""n"",""synonyms"":[""run""],""gloss"":""the continuous period of time during which something (a machine or a factory) operates or continues in operation"",""hypernyms"":[""period"",""period of time"",""time period""]},
+{""pos"":""n"",""synonyms"":[""rivulet"",""rill"",""run"",""runnel"",""streamlet""],""gloss"":""a small stream"",""hypernyms"":[""stream"",""watercourse""]},
+{""pos"":""n"",""synonyms"":[""ladder"",""ravel"",""run""],""gloss"":""a row of unravelled stitches"",""hypernyms"":[""damage"",""harm"",""impairment""]},
+{""pos"":""n"",""synonyms"":[""political campaign"",""campaign"",""run""],""gloss"":""a race between candidates for elective office"",""hypernyms"":[""race""]},
+{""pos"":""n"",""synonyms"":[""run""],""gloss"":""a short trip; \""take a run into town\"""",""hypernyms"":[""trip""]},
+{""pos"":""n"",""synonyms"":[""run""],""gloss"":""a series of unexpected and urgent demands for payment; \""a run on the bank\"""",""hypernyms"":[""demand""]},
+{""pos"":""n"",""synonyms"":[""run""],""gloss"":""unrestricted freedom to use; \""he has the run of the house\"""",""hypernyms"":[""liberty""]},
+{""pos"":""n"",""synonyms"":[""outpouring"",""run""],""gloss"":""the pouring forth of a fluid"",""hypernyms"":[""discharge"",""emission"",""outpouring""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""move fast by using one's feet, with one foot off the ground at any given time"",""hypernyms"":[""travel rapidly"",""speed"",""hurry"",""zip""]},
+{""pos"":""v"",""synonyms"":[""scat"",""run"",""scarper"",""turn tail"",""lam"",""run away"",""hightail it"",""bunk"",""head for the hills"",""take to the woods"",""escape"",""fly the coop"",""break away""],""gloss"":""flee; take to one's heels; cut and run"",""hypernyms"":[""flee"",""fly"",""take flight""]},
+{""pos"":""v"",""synonyms"":[""go"",""run""],""gloss"":""stretch out over a distance, space, time, or scope; run or extend between two points or beyond a certain point"",""hypernyms"":[""be""]},
+{""pos"":""v"",""synonyms"":[""operate"",""run""],""gloss"":""direct or control; projects, businesses, etc."",""hypernyms"":[""direct""]},
+{""pos"":""v"",""synonyms"":[""run"",""go"",""pass"",""lead"",""extend""],""gloss"":""have a particular form; \""the story or argument runs as follows\"""",""hypernyms"":[""be""]},
+{""pos"":""v"",""synonyms"":[""flow"",""flux"",""run""],""gloss"":""move along, of liquids"",""hypernyms"":[""move""]},
+{""pos"":""v"",""synonyms"":[""function"",""work"",""operate"",""go"",""run""],""gloss"":""perform as expected when applied"",""hypernyms"":[""act"",""move""]},
+{""pos"":""v"",""synonyms"":[""range"",""run""],""gloss"":""change or be different within limits"",""hypernyms"":[""be""]},
+{""pos"":""v"",""synonyms"":[""campaign"",""run""],""gloss"":""run, stand, or compete for an office or a position"",""hypernyms"":[""compete"",""vie"",""contend""]},
+{""pos"":""v"",""synonyms"":[""play"",""run""],""gloss"":""cause to emit recorded audio or video"",""hypernyms"":[""reproduce""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""move about freely and without restraint, or act as if running around in an uncontrolled way"",""hypernyms"":[""move""]},
+{""pos"":""v"",""synonyms"":[""tend"",""be given"",""lean"",""incline"",""run""],""gloss"":""have a tendency or disposition to do or be something; be inclined"",""hypernyms"":[""be""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""be operating, running or functioning"",""hypernyms"":[""function"",""work"",""operate"",""go""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""change from one state to another; \""run amok\""; \""run rogue\""; \""run riot\"""",""hypernyms"":[""become"",""go"",""get""]},
+{""pos"":""v"",""synonyms"":[""run"",""move""],""gloss"":""cause to perform; \""run a subject\""; \""run a process\"""",""hypernyms"":[""make"",""cause""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""be affected by; be subjected to; \""run a temperature\""; \""run a risk\"""",""hypernyms"":[""undergo""]},
+{""pos"":""v"",""synonyms"":[""prevail"",""persist"",""die hard"",""run"",""endure""],""gloss"":""continue to exist"",""hypernyms"":[""continue""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""occur persistently; \""Musical talent runs in the family\"""",""hypernyms"":[""occur"",""come about"",""go on"",""pass off"",""hap"",""happen"",""fall out"",""take place""]},
+{""pos"":""v"",""synonyms"":[""run"",""execute""],""gloss"":""carry out a process or program, as on a computer or a machine"",""hypernyms"":[""process"",""treat""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""include as the content; broadcast or publicize; \""We ran the ad three times\"""",""hypernyms"":[""publish"",""print""]},
+{""pos"":""v"",""synonyms"":[""carry"",""run""],""gloss"":""transport something from one location to the next"",""hypernyms"":[""transport""]},
+{""pos"":""v"",""synonyms"":[""ply"",""run""],""gloss"":""travel a route regularly"",""hypernyms"":[""travel"",""go"",""move"",""locomote""]},
+{""pos"":""v"",""synonyms"":[""hunt"",""run"",""hunt down"",""track down""],""gloss"":""pursue for food or sport (as of wild animals)"",""hypernyms"":[""capture"",""catch""]},
+{""pos"":""v"",""synonyms"":[""race"",""run""],""gloss"":""compete in a race; \""he is running the Marathon this year\"""",""hypernyms"":[""compete"",""vie"",""contend""]},
+{""pos"":""v"",""synonyms"":[""go through"",""run""],""gloss"":""progress by being changed; \""The speech has to go through several more drafts\"""",""hypernyms"":[""change""]},
+{""pos"":""v"",""synonyms"":[""melt"",""run"",""melt down""],""gloss"":""reduce or cause to be reduced from a solid to a liquid state, usually by heating"",""hypernyms"":[""liquefy"",""liquify"",""liquidize"",""liquidise""]},
+{""pos"":""v"",""synonyms"":[""lead"",""run""],""gloss"":""cause something to pass or lead somewhere; \""Run the wire behind the cabinet\"""",""hypernyms"":[""pass"",""make pass""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""cause an animal to move fast; \""run the dogs\"""",""hypernyms"":[""move"",""displace""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""run with the ball; in such sports as football"",""hypernyms"":[""carry""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""sail before the wind"",""hypernyms"":[""sail""]},
+{""pos"":""v"",""synonyms"":[""ladder"",""run""],""gloss"":""come unraveled or undone as a result of a broken thread; \""Her nylons were running\"""",""hypernyms"":[""break"",""separate"",""split up"",""fall apart"",""come apart""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""keep company; \""the heifers run with the bulls to produce offspring\"""",""hypernyms"":[""consort"",""associate"",""affiliate"",""assort""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""set animals loose to graze"",""hypernyms"":[""release"",""free"",""liberate""]},
+{""pos"":""v"",""synonyms"":[""run"",""bleed""],""gloss"":""spread, as of colors or dyes; \""The colors ran when the shirt was washed\"""",""hypernyms"":[""spread"",""distribute""]},
+{""pos"":""v"",""synonyms"":[""black market"",""run""],""gloss"":""deal in illegally, such as arms or liquor"",""hypernyms"":[""sell""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""make without a miss"",""hypernyms"":[""make""]},
+{""pos"":""v"",""synonyms"":[""run"",""run for""],""gloss"":""extend or continue for a certain period of time; \""The film runs 5 hours\"""",""hypernyms"":[""last"",""endure""]},
+{""pos"":""v"",""synonyms"":[""run""],""gloss"":""cover by running; run a certain distance; \""She ran 10 miles that day\"""",""hypernyms"":[""cover"",""traverse"",""track"",""cross"",""pass over"",""get over"",""get across"",""cut through"",""cut across""]},
+{""pos"":""v"",""synonyms"":[""guide"",""run"",""draw"",""pass""],""gloss"":""pass over, across, or through; \""He ran his eyes over her body\""; \""She ran her fingers along the carved figurine\"""",""hypernyms"":[""pass"",""make pass""]}
+]}
+```"
+run,reconstruct/opus/wn-suitcase,wn-suitcase,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""senses"": [{""pos"":""n"",""synonyms"":[""bag"",""traveling bag"",""travelling bag"",""grip"",""suitcase""],""gloss"":""a portable rectangular container for carrying clothes"",""hypernyms"":[""container""]}]}"
+run,reconstruct/opus/wn-trophy,wn-trophy,reconstruct,Claude Opus 5.5,Claude Opus 5.5,2026-12-06,medium,"{""senses"":[{""pos"":""n"",""synonyms"":[""trophy"",""prize""],""gloss"":""something given as a token of victory"",""hypernyms"":[""award"",""accolade"",""honor"",""honour"",""laurels""]},{""pos"":""n"",""synonyms"":[""trophy""],""gloss"":""an award for success in war or hunting"",""hypernyms"":[""award"",""accolade"",""honor"",""honour"",""laurels""]}]}"
+run,reconstruct/gpt/cyc-atmospheres,cyc-atmospheres,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$forAll ?PLANET (#$implies (#$isa ?PLANET #$Planet) (#$thereExists ?ATMOSPHERE (#$and (#$isa ?ATMOSPHERE #$Atmosphere) (#$covers ?ATMOSPHERE ?PLANET)))))""
+  ]
+}"
+run,reconstruct/gpt/cyc-bottle,cyc-bottle,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$Bottle #$Collection)"",
+    ""(#$genls #$Bottle #$Container)""
+  ]
+}"
+run,reconstruct/gpt/cyc-buying,cyc-buying,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$Buying #$EventType)"",
+    ""(#$genls #$Buying #$CommercialTransaction)""
+  ]
+}"
+run,reconstruct/gpt/cyc-cat,cyc-cat,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$isa #$Cat #$BiologicalSpecies)"",""(#$genls #$Cat #$Feline)""]}"
+run,reconstruct/gpt/cyc-cat-animal,cyc-cat-animal,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$genls #$Cat #$Animal)""]}"
+run,reconstruct/gpt/cyc-cityofparisfrance,cyc-cityofparisfrance,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$ParisFrance #$City)"",
+    ""(#$geographicalSubRegions #$France #$ParisFrance)"",
+    ""(#$capitalCity #$France #$ParisFrance)""
+  ]
+}"
+run,reconstruct/gpt/cyc-container,cyc-container,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$isa #$Container #$Collection)"",""(#$genls #$Container #$PartiallyTangible)""]}"
+run,reconstruct/gpt/cyc-covers_generic,cyc-covers_generic,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$thereExists ?COVERING (#$thereExists ?COVERED (#$covers-Physical ?COVERING ?COVERED)))""]}"
+run,reconstruct/gpt/cyc-daughter,cyc-daughter,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(implies (and (daughterOf ?CHILD ?PARENT) (firstStepOf ?EVENT ?CHILD) (witnesses ?PARENT ?EVENT)) (typically (feelsPrideDuring ?PARENT ?EVENT)))"",
+    ""(implies (feelsPrideDuring ?PERSON ?EVENT) (typically (smilesDuring ?PERSON ?EVENT)))""
+  ],
+  ""chain"": [
+    ""1. The person sees their daughter take her first-ever step."",
+    ""2. A parent who witnesses this milestone typically feels proud."",
+    ""3. People often smile in moments of pride, so the person is probably smiling. The description does not say for certain.""
+  ]
+}"
+run,reconstruct/gpt/cyc-eatingevent,cyc-eatingevent,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$EatingEvent #$EventType)"",
+    ""(#$genls #$EatingEvent #$Action)"",
+    ""(#$implies (#$isa ?EVENT #$EatingEvent) (#$thereExists ?FOOD (#$and (#$isa ?FOOD #$Food) (#$objectActedOn ?EVENT ?FOOD))))""
+  ]
+}"
+run,reconstruct/gpt/cyc-nero,cyc-nero,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$isa #$NeroTheCat #$Cat)""]}"
+run,reconstruct/gpt/cyc-planet,cyc-planet,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$Planet #$Collection)"",
+    ""(#$genls #$Planet #$AstronomicalBody)"",
+    ""(#$isa #$Earth #$Planet)""
+  ]
+}"
+run,reconstruct/gpt/cyc-spoon,cyc-spoon,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{""assertions"":[""(#$isa #$Spoon #$ExistingObjectType)"",""(#$genls #$Spoon #$EatingUtensil)""]}"
+run,reconstruct/gpt/cyc-suitcase,cyc-suitcase,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""assertions"": [
+    ""(#$isa #$Suitcase #$Collection)"",
+    ""(#$genls #$Suitcase #$Luggage)""
+  ]
+}"
+run,reconstruct/gpt/fn-cause_motion,fn-cause_motion,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""definition"": ""An Agent or Cause makes a Theme move. The motion may be described in terms of its Source, Path, Goal, Direction, or the Area in which it occurs."",
+  ""core"": [""Agent"", ""Area"", ""Cause"", ""Direction"", ""Goal"", ""Path"", ""Source"", ""Theme""],
+  ""non_core"": [""Circumstances"", ""Degree"", ""Depictive"", ""Distance"", ""Duration"", ""Explanation"", ""Frequency"", ""Instrument"", ""Manner"", ""Means"", ""Place"", ""Purpose"", ""Result"", ""Speed"", ""Time""]
+}"
+run,reconstruct/gpt/fn-commerce_buy,fn-commerce_buy,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""definition"": ""A Buyer acquires Goods from a Seller in exchange for Money. The frame presents the transaction from the Buyer's perspective."",
+  ""core"": [""Buyer"", ""Goods"", ""Money"", ""Seller""],
+  ""non_core"": [""Beneficiary"", ""Circumstances"", ""Depictive"", ""Frequency"", ""Manner"", ""Means"", ""Place"", ""Purpose"", ""Rate"", ""Time""]
+}"
+run,reconstruct/gpt/fn-containing,fn-containing,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""definition"": ""A Container holds Contents within it."",
+  ""core"": [""Container"", ""Contents""],
+  ""non_core"": [""Duration"", ""Manner"", ""Place"", ""Purpose"", ""Time""]
+}"
+run,reconstruct/gpt/fn-placing,fn-placing,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""definition"": ""An Agent or Cause moves a Theme so that it comes to be at a Goal. The Theme is under the control of the Agent or Cause when it arrives at the Goal."",
+  ""core"": [""Agent"", ""Cause"", ""Goal"", ""Theme""],
+  ""non_core"": [""Depictive"", ""Distance"", ""Duration"", ""Frequency"", ""Instrument"", ""Manner"", ""Means"", ""Path"", ""Place"", ""Purpose"", ""Reason"", ""Result"", ""Source"", ""Time""]
+}"
+run,reconstruct/gpt/wn-bank,wn-bank,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""sloping land (especially the slope beside a body of water)"",
+      ""hypernyms"": [""slope"", ""incline"", ""side""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""depository financial institution"", ""bank"", ""banking concern"", ""banking company""],
+      ""gloss"": ""a financial institution that accepts deposits and channels the money into lending activities"",
+      ""hypernyms"": [""financial institution"", ""financial organization"", ""financial organisation""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""a long ridge or pile"",
+      ""hypernyms"": [""ridge""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""an arrangement of similar objects in a row or in tiers"",
+      ""hypernyms"": [""array""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""a supply or stock held in reserve for future use (especially in emergencies)"",
+      ""hypernyms"": [""reserve"", ""backlog"", ""stockpile""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""the funds held by a gambling house or the dealer in some gambling games"",
+      ""hypernyms"": [""funds"", ""finances"", ""monetary resource"", ""cash in hand"", ""pecuniary resource""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank"", ""cant"", ""camber""],
+      ""gloss"": ""a slope in the turn of a road or track; the outside is higher than the inside in order to reduce the effects of centrifugal force"",
+      ""hypernyms"": [""slope"", ""incline"", ""side""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""savings bank"", ""coin bank"", ""money box"", ""bank""],
+      ""gloss"": ""a container (usually with a slot in the top) for keeping money at home"",
+      ""hypernyms"": [""container""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank"", ""bank building""],
+      ""gloss"": ""a building in which the business of banking is transacted"",
+      ""hypernyms"": [""building"", ""edifice""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""a flight maneuver; aircraft tips laterally about its longitudinal axis (especially in turning)"",
+      ""hypernyms"": [""flight maneuver"", ""airplane maneuver""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""tip laterally"",
+      ""hypernyms"": [""tip"", ""tilt"", ""lean"", ""slant"", ""angle""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""enclose with a bank"",
+      ""hypernyms"": [""enclose"", ""close in"", ""inclose"", ""shut in""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""do business with a bank or keep an account at a bank"",
+      ""hypernyms"": [""transact""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""act as the banker in a game or in gambling"",
+      ""hypernyms"": [""act""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""be in the banking business"",
+      ""hypernyms"": [""work"", ""do work""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""deposit"", ""bank""],
+      ""gloss"": ""put into a bank account"",
+      ""hypernyms"": [""save"", ""lay aside"", ""save up""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""bank""],
+      ""gloss"": ""cover with ashes so to control the rate of burning"",
+      ""hypernyms"": [""cover""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""trust"", ""swear"", ""rely"", ""bank""],
+      ""gloss"": ""have confidence or faith in"",
+      ""hypernyms"": [""believe""]
+    }
+  ]
+}"
+run,reconstruct/gpt/wn-fit,wn-fit,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""fit"", ""tantrum"", ""scene"", ""conniption""],
+      ""gloss"": ""a display of bad temper"",
+      ""hypernyms"": [""bad temper"", ""ill temper""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""fit""],
+      ""gloss"": ""the manner in which something fits"",
+      ""hypernyms"": [""manner"", ""mode"", ""style"", ""way"", ""fashion""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""fit"", ""paroxysm"", ""convulsion""],
+      ""gloss"": ""a sudden uncontrollable attack"",
+      ""hypernyms"": [""attack""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""burst"", ""fit""],
+      ""gloss"": ""a sudden flurry of activity (often for no obvious reason)"",
+      ""hypernyms"": [""activity""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""suit"", ""accommodate"", ""fit""],
+      ""gloss"": ""be agreeable or acceptable to"",
+      ""hypernyms"": [""satisfy"", ""fulfill"", ""fulfil"", ""live up to""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""fit"", ""go""],
+      ""gloss"": ""be the right size or shape; fit correctly or as desired"",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""meet"", ""fit"", ""conform to""],
+      ""gloss"": ""satisfy a condition or restriction"",
+      ""hypernyms"": [""satisfy"", ""fulfill"", ""fulfil"", ""live up to""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""fit"", ""conform""],
+      ""gloss"": ""be in agreement with"",
+      ""hypernyms"": [""match"", ""fit"", ""correspond"", ""check"", ""jibe"", ""gibe"", ""tally"", ""agree""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""fit""],
+      ""gloss"": ""make fit"",
+      ""hypernyms"": [""adjust"", ""set"", ""correct""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""fit""],
+      ""gloss"": ""insert or adjust several objects or people"",
+      ""hypernyms"": [""insert"", ""infix"", ""enter"", ""introduce""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""match"", ""fit"", ""correspond"", ""check"", ""jibe"", ""gibe"", ""tally"", ""agree""],
+      ""gloss"": ""be compatible, similar or consistent; coincide in their characteristics"",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""equip"", ""fit"", ""fit out"", ""outfit""],
+      ""gloss"": ""provide with (something) usually for a specific purpose"",
+      ""hypernyms"": [""supply"", ""provide"", ""render"", ""furnish""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""match"", ""fit""],
+      ""gloss"": ""make correspond or harmonize"",
+      ""hypernyms"": [""adjust"", ""set"", ""correct""]
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""fit""],
+      ""gloss"": ""meeting adequate standards for a purpose"",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""fit"", ""primed"", ""set""],
+      ""gloss"": ""(usually followed by 'to' or 'for') on the point of or strongly disposed"",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""fit""],
+      ""gloss"": ""physically and mentally sound or healthy"",
+      ""hypernyms"": []
+    }
+  ]
+}"
+run,reconstruct/gpt/wn-light,wn-light,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light"", ""visible light"", ""visible radiation""],
+      ""gloss"": ""Electromagnetic radiation that can produce a visual sensation."",
+      ""hypernyms"": [""electromagnetic radiation""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light"", ""light source""],
+      ""gloss"": ""Any device serving as a source of illumination."",
+      ""hypernyms"": [""device""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""A particular perspective or aspect of a situation."",
+      ""hypernyms"": [""position""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""luminosity"", ""brightness"", ""brightness level"", ""luminance"", ""luminousness"", ""light""],
+      ""gloss"": ""The quality of being luminous, whether by emitting or reflecting light."",
+      ""hypernyms"": [""visual property""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""An illuminated area."",
+      ""hypernyms"": [""area""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light"", ""illumination""],
+      ""gloss"": ""A condition of spiritual awareness or divine illumination."",
+      ""hypernyms"": [""awareness""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""The visual effect of illumination on objects or scenes as created in pictures."",
+      ""hypernyms"": [""effect""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""A person regarded very fondly."",
+      ""hypernyms"": [""loved one""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Mental understanding experienced as enlightenment."",
+      ""hypernyms"": [""understanding""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Public awareness, as when a scandal comes to light."",
+      ""hypernyms"": [""awareness""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""A visual warning signal."",
+      ""hypernyms"": [""visual signal""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""Inner Light"", ""Light"", ""Light Within"", ""Christ Within""],
+      ""gloss"": ""A divine presence believed by Quakers to enlighten and guide the soul."",
+      ""hypernyms"": [""presence""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""light"", ""illumination""],
+      ""gloss"": ""The degree of visibility in one's surroundings."",
+      ""hypernyms"": [""visibility""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""sparkle"", ""twinkle"", ""spark"", ""light""],
+      ""gloss"": ""Merriment expressed in the brightness, gleam, or animation of the face."",
+      ""hypernyms"": [""expression""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""lighter"", ""light"", ""igniter"", ""ignitor""],
+      ""gloss"": ""A device for igniting fuel, charges, or fires."",
+      ""hypernyms"": [""device""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""light"", ""illume"", ""illumine"", ""light up"", ""illuminate""],
+      ""gloss"": ""Make lighter or brighter."",
+      ""hypernyms"": [""brighten""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""light"", ""light up""],
+      ""gloss"": ""Begin to smoke a cigarette, cigar, or pipe."",
+      ""hypernyms"": [""smoke""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""alight"", ""light"", ""perch""],
+      ""gloss"": ""Come to rest or settle."",
+      ""hypernyms"": [""settle""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""ignite"", ""light""],
+      ""gloss"": ""Cause to start burning by exposing to fire or great heat."",
+      ""hypernyms"": [""change""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""fall"", ""light""],
+      ""gloss"": ""Fall to somebody by assignment or lot."",
+      ""hypernyms"": [""happen""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""unhorse"", ""dismount"", ""light"", ""get off"", ""get down""],
+      ""gloss"": ""Alight from a horse."",
+      ""hypernyms"": [""descend""]
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of comparatively little physical weight or density."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light"", ""light-colored""],
+      ""gloss"": ""Of a colour, having relatively little colouring agent."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of little intensity, power, or force."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""In physics or chemistry, having an atomic weight no greater than average."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""In the military or industry, using or consisting of relatively small or light arms or equipment."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Small in degree, quantity, or number."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Psychologically unburdened, especially free from sadness or troubles."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Characterised by or emitting light."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Demanding little effort or imposing little burden."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of soil, loose and large-grained in consistency."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of food, having a light texture."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""a"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of food, easily digested and neither rich nor heavily seasoned."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Intended primarily as entertainment, with little seriousness or depth."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""abstemious"", ""light""],
+      ""gloss"": ""Marked by moderation in indulgence."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""light-duty""],
+      ""gloss"": ""Designed for light work."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""unaccented"", ""weak""],
+      ""gloss"": ""Of a vowel or syllable, pronounced with little or no stress."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""clean"", ""clear"", ""light"", ""unclouded""],
+      ""gloss"": ""Of sound or colour, free from anything that dulls or dims it."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""lightsome"", ""tripping""],
+      ""gloss"": ""Moving easily and quickly, with nimbleness."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""easy"", ""light"", ""loose"", ""promiscuous"", ""sluttish"", ""wanton""],
+      ""gloss"": ""Casual and unrestrained in sexual behaviour."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of an engine, running without a load."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""scant"", ""short""],
+      ""gloss"": ""Less than the correct, legal, or full amount, often deliberately so."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""wakeful""],
+      ""gloss"": ""Of sleep, easily disturbed."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""idle"", ""light""],
+      ""gloss"": ""Silly or trivial."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Of a meal, small in quantity."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light""],
+      ""gloss"": ""Having little importance."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""s"",
+      ""synonyms"": [""light"", ""lite"", ""low-cal"", ""calorie-free""],
+      ""gloss"": ""Of food or drink, low in calories."",
+      ""hypernyms"": []
+    },
+    {
+      ""pos"": ""r"",
+      ""synonyms"": [""lightly"", ""light""],
+      ""gloss"": ""With few burdens, as when travelling with little luggage."",
+      ""hypernyms"": []
+    }
+  ]
+}"
+run,reconstruct/gpt/wn-run,wn-run,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run"", ""tally""],
+      ""gloss"": ""A score in baseball made by a runner touching all four bases safely."",
+      ""hypernyms"": [""score""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""test"", ""trial"", ""run""],
+      ""gloss"": ""The act of testing something."",
+      ""hypernyms"": [""attempt""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""footrace"", ""foot race"", ""run""],
+      ""gloss"": ""A race run on foot."",
+      ""hypernyms"": [""race""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""streak"", ""run""],
+      ""gloss"": ""An unbroken series of events."",
+      ""hypernyms"": [""series""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run"", ""running"", ""running play"", ""running game""],
+      ""gloss"": ""In American football, a play in which a player attempts to carry the ball through or past the opposing team."",
+      ""hypernyms"": [""football play""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""A regular trip."",
+      ""hypernyms"": [""trip""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""An unbroken chronological sequence."",
+      ""hypernyms"": [""sequence""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""The production achieved during a continuous period of operation of a machine, factory or similar facility."",
+      ""hypernyms"": [""production""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Unrestricted freedom to use something."",
+      ""hypernyms"": [""freedom""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""The continuous period of time during which something such as a machine or factory operates."",
+      ""hypernyms"": [""time period""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""rivulet"", ""rill"", ""run"", ""runnel"", ""streamlet""],
+      ""gloss"": ""A small stream."",
+      ""hypernyms"": [""stream""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""political campaign"", ""campaign"", ""run""],
+      ""gloss"": ""A race between candidates for elective office."",
+      ""hypernyms"": [""race""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run"", ""ladder"", ""ravel""],
+      ""gloss"": ""A row of unravelled stitches."",
+      ""hypernyms"": [""defect""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""discharge"", ""outpouring"", ""run""],
+      ""gloss"": ""The pouring forth of a fluid."",
+      ""hypernyms"": [""flow""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""A short trip."",
+      ""hypernyms"": [""trip""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""run"", ""running""],
+      ""gloss"": ""The act of running or travelling on foot at a fast pace."",
+      ""hypernyms"": [""locomotion""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Move fast by using one's feet, with one foot off the ground at any given time."",
+      ""hypernyms"": [""travel rapidly""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""scat"", ""run"", ""scarper"", ""turn tail"", ""lam"", ""run away"", ""hightail it"", ""bunk"", ""head for the hills"", ""take to the woods"", ""escape"", ""fly the coop"", ""break away""],
+      ""gloss"": ""Flee or take to one's heels."",
+      ""hypernyms"": [""leave""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""go"", ""pass"", ""lead"", ""extend""],
+      ""gloss"": ""Stretch out over a distance, space, time or scope, between two points or beyond a certain point."",
+      ""hypernyms"": [""be""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""operate"", ""run""],
+      ""gloss"": ""Direct or control projects, businesses or similar undertakings."",
+      ""hypernyms"": [""control""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""go""],
+      ""gloss"": ""Have a particular form."",
+      ""hypernyms"": [""be""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""flow"", ""feed"", ""course""],
+      ""gloss"": ""Move along, as liquids do."",
+      ""hypernyms"": [""move""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""function"", ""work"", ""operate"", ""go"", ""run""],
+      ""gloss"": ""Perform as expected when applied."",
+      ""hypernyms"": [""perform""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""range"", ""run""],
+      ""gloss"": ""Change or be different within limits."",
+      ""hypernyms"": [""vary""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""campaign"", ""run""],
+      ""gloss"": ""Run, stand or compete for an office or a position."",
+      ""hypernyms"": [""compete""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""play"", ""run""],
+      ""gloss"": ""Cause to emit recorded audio or video."",
+      ""hypernyms"": [""produce""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Move about freely and without restraint, or act as if running around in an uncontrolled way."",
+      ""hypernyms"": [""move""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""tend"", ""be given"", ""lean"", ""incline"", ""run""],
+      ""gloss"": ""Have a tendency or disposition to do or be something."",
+      ""hypernyms"": [""be""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Be operating, running or functioning."",
+      ""hypernyms"": [""function""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Change from one state to another."",
+      ""hypernyms"": [""change""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Cause to perform."",
+      ""hypernyms"": [""operate""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Be affected by or subjected to something."",
+      ""hypernyms"": [""experience""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""prevail"", ""persist"", ""die hard"", ""run"", ""endure""],
+      ""gloss"": ""Continue to exist."",
+      ""hypernyms"": [""continue""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Occur persistently."",
+      ""hypernyms"": [""occur""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""execute""],
+      ""gloss"": ""Carry out a process or program, as on a computer or a machine."",
+      ""hypernyms"": [""carry out""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""carry"", ""run""],
+      ""gloss"": ""Include as content, or broadcast or publicise."",
+      ""hypernyms"": [""include""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Carry out, as an errand."",
+      ""hypernyms"": [""carry out""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""guide"", ""run"", ""draw"", ""pass""],
+      ""gloss"": ""Pass over, across or through."",
+      ""hypernyms"": [""move""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Cause something to pass or lead somewhere."",
+      ""hypernyms"": [""pass""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Make without a miss."",
+      ""hypernyms"": [""make""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""black market""],
+      ""gloss"": ""Deal in illegally, as in arms or liquor."",
+      ""hypernyms"": [""deal""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Cause an animal to move fast."",
+      ""hypernyms"": [""move""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""bleed""],
+      ""gloss"": ""Be diffused, as a dye or colour."",
+      ""hypernyms"": [""diffuse""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Sail before the wind."",
+      ""hypernyms"": [""sail""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Cover by running or run a certain distance."",
+      ""hypernyms"": [""cover""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Extend or continue for a certain period of time."",
+      ""hypernyms"": [""last""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Set animals loose to graze."",
+      ""hypernyms"": [""release""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Keep company."",
+      ""hypernyms"": [""associate""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Run with the ball, as in football."",
+      ""hypernyms"": [""run""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run""],
+      ""gloss"": ""Travel rapidly by any unspecified means."",
+      ""hypernyms"": [""travel""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""ply"", ""run""],
+      ""gloss"": ""Travel a route regularly."",
+      ""hypernyms"": [""travel""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""hunt"", ""run"", ""hunt down"", ""track down""],
+      ""gloss"": ""Pursue wild animals for food or sport."",
+      ""hypernyms"": [""pursue""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""race"", ""run""],
+      ""gloss"": ""Compete in a race."",
+      ""hypernyms"": [""compete""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""move"", ""go"", ""run""],
+      ""gloss"": ""Progress by being changed."",
+      ""hypernyms"": [""progress""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""melt"", ""run"", ""melt down""],
+      ""gloss"": ""Reduce or cause to be reduced from a solid to a liquid state, usually by heating."",
+      ""hypernyms"": [""liquefy""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""ladder"", ""run""],
+      ""gloss"": ""Come unravelled or undone as if by snagging."",
+      ""hypernyms"": [""unravel""]
+    },
+    {
+      ""pos"": ""v"",
+      ""synonyms"": [""run"", ""unravel""],
+      ""gloss"": ""Become undone."",
+      ""hypernyms"": [""change""]
+    }
+  ]
+}"
+run,reconstruct/gpt/wn-suitcase,wn-suitcase,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""bag"", ""traveling bag"", ""travelling bag"", ""grip"", ""suitcase""],
+      ""gloss"": ""a portable rectangular container for carrying clothes"",
+      ""hypernyms"": [""luggage"", ""baggage""]
+    }
+  ]
+}"
+run,reconstruct/gpt/wn-trophy,wn-trophy,reconstruct,GPT-6.2 Sol,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""senses"": [
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""trophy"", ""prize""],
+      ""gloss"": ""something given as a token of victory"",
+      ""hypernyms"": [""award"", ""accolade"", ""honor"", ""honour"", ""laurels""]
+    },
+    {
+      ""pos"": ""n"",
+      ""synonyms"": [""trophy""],
+      ""gloss"": ""an award for success in war or hunting"",
+      ""hypernyms"": [""award"", ""accolade"", ""honor"", ""honour"", ""laurels""]
+    }
+  ]
+}"
+run,judge/opus/cyc-assertions,cyc-assertions,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""cyc-cat"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same BiologicalSpecies assertion after removing #$.""},
+    {""match"":""missing"",""reason"":""The subclass assertion names FelidaeFamily. The species name in the comment does not state the FelisGenus subclass relation.""},
+    {""match"":""missing"",""reason"":""The candidate names Mammal and omits the NonPersonAnimal subclass assertion.""},
+    {""match"":""missing"",""reason"":""No superTaxons assertion links Cat to FelisGenus.""}
+  ],
+  ""cyc-planet"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same ExistingObjectType assertion after removing #$.""},
+    {""match"":""missing"",""reason"":""The candidate names CelestialBody without establishing that it is synonymous with PlanetaryBody.""},
+    {""match"":""missing"",""reason"":""The comment describes sufficient mass for gravitational rounding without asserting membership in RoundObject.""}
+  ],
+  ""cyc-cityofparisfrance"": [
+    {""match"":""missing"",""reason"":""The candidate classifies Paris as a City and gives its relation to France. FrenchCommune membership is absent.""},
+    {""match"":""exact"",""reason"":""The candidate gives the same CapitalCityOfRegion assertion after removing #$.""}
+  ],
+  ""cyc-eatingevent"": [
+    {""match"":""missing"",""reason"":""The candidate gives ScriptType and TemporalObjectType classifications. CumulativeEventType is absent.""},
+    {""match"":""missing"",""reason"":""PhysiologicalProcess is used in a subclass assertion. The ProcessType membership assertion is absent.""},
+    {""match"":""missing"",""reason"":""The candidate names Ingesting and describes taking food through the mouth. It does not establish the same subclass relation to ConsumingFoodOrDrink.""}
+  ],
+  ""cyc-buying"": [
+    {""match"":""missing"",""reason"":""The candidate classifies Buying as a Collection. TemporalObjectType is absent.""},
+    {""match"":""missing"",""reason"":""The candidate gives CommercialActivity as a superclass. BuyingActivity is absent.""},
+    {""match"":""missing"",""reason"":""The ExchangeOfUserRights assertion omits the monetary qualification.""},
+    {""match"":""equivalent"",""reason"":""The candidate declares buyer as an actor slot and requires a buyer, the buying performer, for every Buying event.""},
+    {""match"":""missing"",""reason"":""The candidate supplies no required seller role.""},
+    {""match"":""missing"",""reason"":""The candidate requires an object paid for and gives no required total charge.""}
+  ],
+  ""cyc-container"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same ExistingObjectType assertion after removing #$.""},
+    {""match"":""missing"",""reason"":""The candidate does not place Container under Container-Underspecified.""},
+    {""match"":""missing"",""reason"":""The comment describes what containers hold and gives examples without stating the ContainerShapedObject subclass relation.""},
+    {""match"":""missing"",""reason"":""The ability to hold things inside is described without stating that all containers belong to Hollow.""},
+    {""match"":""missing"",""reason"":""The candidate supplies no requirement that every container have a base.""}
+  ],
+  ""cyc-suitcase"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same ExistingObjectType assertion after removing #$.""},
+    {""match"":""missing"",""reason"":""The candidate gives Container-Portable and ContainerProduct as superclasses. The description of rectangular cases does not establish Box-Container membership.""},
+    {""match"":""exact"",""reason"":""The candidate gives the same Luggage subclass assertion after removing #$.""}
+  ],
+  ""cyc-spoon"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same ExistingObjectType assertion after removing #$.""},
+    {""match"":""missing"",""reason"":""The candidate classifies spoons as containers and describes their bowls without establishing FluidReservoir membership.""},
+    {""match"":""equivalent"",""reason"":""The comment describes spoons as utensils used for eating, stirring and serving food, expressing the FoodUtensil classification.""}
+  ],
+  ""cyc-bottle"": [
+    {""match"":""missing"",""reason"":""The candidate gives ExistingObjectType membership. ArtifactTypeByGenericCategory is absent.""},
+    {""match"":""equivalent"",""reason"":""The comment defines bottles as containers used for holding liquids, expressing the FluidReservoir classification.""},
+    {""match"":""missing"",""reason"":""The comment mentions a narrow neck and mouth without requiring a cylindrical body.""},
+    {""match"":""missing"",""reason"":""The candidate describes containers for holding liquids without establishing their role as packaging products.""}
+  ],
+  ""cyc-covers_generic"": [
+    {""match"":""missing"",""reason"":""The candidate gives BinaryPredicate and SpatialPredicate classifications for covers. CoveragePredicate membership is absent.""},
+    {""match"":""missing"",""reason"":""BinaryPredicate membership supplies no irreflexivity claim.""},
+    {""match"":""missing"",""reason"":""The candidate relates covers to touches. It does not establish the asserted relation between covers-Generic and touches-Directly.""},
+    {""match"":""missing"",""reason"":""BinaryPredicate establishes arity two for covers, but the candidate does not establish that covers and covers-Generic are the same predicate.""}
+  ],
+  ""cyc-nero"": [
+    {""match"":""missing"",""reason"":""The candidate classifies Nero as DomesticCat. It does not establish that DomesticCat and Cat are synonymous.""}
+  ],
+  ""cyc-cat-animal"": [
+    {""match"":""exact"",""reason"":""The candidate gives the same Animal subclass assertion after removing #$.""}
+  ],
+  ""cyc-atmospheres"": [
+    {""match"":""missing"",""reason"":""The reference requires a planet for every atmosphere. The candidate requires a planetary atmosphere for every planet.""}
+  ],
+  ""cyc-daughter"": [
+    {""match"":""missing"",""reason"":""The parent rule expresses a desire for a developmental milestone to occur. It supplies no love relation between people and their children.""},
+    {""match"":""missing"",""reason"":""The joy rule depends on witnessing a desired event. It does not express the default about learning of a loved one's significant achievement.""},
+    {""match"":""missing"",""reason"":""One rule gives the ability to smile, and the performance rule requires high joy and no intent to conceal it. Neither reproduces the stated happiness default.""},
+    {""match"":""missing"",""reason"":""The candidate classifies infants' first steps as developmental milestones without expressing the general significant-achievement default.""},
+    {""match"":""missing"",""reason"":""The candidate represents perception without a rule that observers learn what happened and who performed the event.""},
+    {""match"":""missing"",""reason"":""The candidate gives a daughterOf premise without a general implication from daughterhood to being that person's child.""}
+  ]
+}"
+run,judge/opus/cyc-atmospheres-guide,cyc-atmospheres-guide,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""cyc-atmospheres"": [
+    {
+      ""match"": ""missing"",
+      ""reason"": ""The candidate requires a PlanetaryAtmosphere, while the intended reading requires an Atmosphere. The input does not establish that these classes are synonymous.""
+    }
+  ]
+}"
+run,judge/opus/wn-bank,wn-bank,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{""pairs"":[{""gold"":""bank.n.01"",""candidate"":1},{""gold"":""depository_financial_institution.n.01"",""candidate"":2},{""gold"":""bank.n.03"",""candidate"":3},{""gold"":""bank.n.04"",""candidate"":4},{""gold"":""bank.n.05"",""candidate"":5},{""gold"":""bank.n.06"",""candidate"":6},{""gold"":""bank.n.07"",""candidate"":7},{""gold"":""savings_bank.n.02"",""candidate"":8},{""gold"":""bank.n.09"",""candidate"":9},{""gold"":""bank.n.10"",""candidate"":10},{""gold"":""bank.v.01"",""candidate"":11},{""gold"":""bank.v.02"",""candidate"":12},{""gold"":""bank.v.03"",""candidate"":13},{""gold"":""bank.v.04"",""candidate"":14},{""gold"":""bank.v.05"",""candidate"":15},{""gold"":""deposit.v.02"",""candidate"":16},{""gold"":""bank.v.07"",""candidate"":17},{""gold"":""trust.v.01"",""candidate"":18}]}"
+run,judge/opus/wn-fit,wn-fit,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""pairs"": [
+    {""gold"":""fit.n.01"",""candidate"":1},
+    {""gold"":""paroxysm.n.01"",""candidate"":2},
+    {""gold"":""fit.n.03"",""candidate"":3},
+    {""gold"":""burst.n.03"",""candidate"":4},
+    {""gold"":""suit.v.01"",""candidate"":5},
+    {""gold"":""fit.v.02"",""candidate"":7},
+    {""gold"":""meet.v.05"",""candidate"":6},
+    {""gold"":""fit.v.04"",""candidate"":10},
+    {""gold"":""fit.v.05"",""candidate"":11},
+    {""gold"":""match.v.01"",""candidate"":8},
+    {""gold"":""fit.v.07"",""candidate"":13},
+    {""gold"":""equip.v.01"",""candidate"":9},
+    {""gold"":""fit.a.01"",""candidate"":14},
+    {""gold"":""fit.s.01"",""candidate"":16},
+    {""gold"":""fit.a.03"",""candidate"":15}
+  ]
+}"
+run,judge/opus/wn-light,wn-light,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""pairs"": [
+    {""gold"":""light.n.01"",""candidate"":1},
+    {""gold"":""light.n.02"",""candidate"":2},
+    {""gold"":""light.n.03"",""candidate"":3},
+    {""gold"":""luminosity.n.01"",""candidate"":4},
+    {""gold"":""light.n.05"",""candidate"":5},
+    {""gold"":""light.n.06"",""candidate"":6},
+    {""gold"":""light.n.07"",""candidate"":7},
+    {""gold"":""light.n.08"",""candidate"":8},
+    {""gold"":""light.n.09"",""candidate"":9},
+    {""gold"":""light.n.10"",""candidate"":10},
+    {""gold"":""sparkle.n.01"",""candidate"":11},
+    {""gold"":""light.n.12"",""candidate"":12},
+    {""gold"":""lighter.n.02"",""candidate"":13},
+    {""gold"":""inner_light.n.01"",""candidate"":14},
+    {""gold"":""light.v.01"",""candidate"":15},
+    {""gold"":""ignite.v.01"",""candidate"":16},
+    {""gold"":""alight.v.01"",""candidate"":17},
+    {""gold"":""fall.v.20"",""candidate"":18},
+    {""gold"":""light_up.v.05"",""candidate"":19},
+    {""gold"":""unhorse.v.01"",""candidate"":20},
+    {""gold"":""light.a.01"",""candidate"":21},
+    {""gold"":""light.a.02"",""candidate"":22},
+    {""gold"":""light.a.06"",""candidate"":23},
+    {""gold"":""light.a.05"",""candidate"":24},
+    {""gold"":""unaccented.s.01"",""candidate"":25},
+    {""gold"":""light.s.02"",""candidate"":26},
+    {""gold"":""clean.s.02"",""candidate"":27},
+    {""gold"":""light.a.04"",""candidate"":28},
+    {""gold"":""light.a.03"",""candidate"":29},
+    {""gold"":""light.a.13"",""candidate"":30},
+    {""gold"":""light.s.12"",""candidate"":31},
+    {""gold"":""light.s.14"",""candidate"":32},
+    {""gold"":""light.s.06"",""candidate"":33},
+    {""gold"":""light.s.05"",""candidate"":34},
+    {""gold"":""light.s.03"",""candidate"":35},
+    {""gold"":""light.s.16"",""candidate"":36},
+    {""gold"":""light.s.10"",""candidate"":37},
+    {""gold"":""light.s.15"",""candidate"":38},
+    {""gold"":""abstemious.s.01"",""candidate"":39},
+    {""gold"":""idle.s.03"",""candidate"":40},
+    {""gold"":""easy.s.08"",""candidate"":41},
+    {""gold"":""faint.s.04"",""candidate"":42},
+    {""gold"":""lightly.r.02"",""candidate"":44}
+  ]
+}"
+run,judge/opus/wn-run,wn-run,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{
+  ""pairs"": [
+    {""gold"":""run.n.01"",""candidate"":1},
+    {""gold"":""test.n.05"",""candidate"":2},
+    {""gold"":""footrace.n.01"",""candidate"":3},
+    {""gold"":""streak.n.01"",""candidate"":4},
+    {""gold"":""run.n.05"",""candidate"":5},
+    {""gold"":""run.n.06"",""candidate"":6},
+    {""gold"":""run.n.07"",""candidate"":7},
+    {""gold"":""run.n.08"",""candidate"":8},
+    {""gold"":""rivulet.n.01"",""candidate"":9},
+    {""gold"":""run.n.13"",""candidate"":10},
+    {""gold"":""political_campaign.n.01"",""candidate"":11},
+    {""gold"":""run.n.16"",""candidate"":12},
+    {""gold"":""run.n.09"",""candidate"":14},
+    {""gold"":""discharge.n.06"",""candidate"":15},
+    {""gold"":""run.v.01"",""candidate"":16},
+    {""gold"":""scat.v.01"",""candidate"":17},
+    {""gold"":""run.v.03"",""candidate"":18},
+    {""gold"":""operate.v.01"",""candidate"":19},
+    {""gold"":""run.v.05"",""candidate"":20},
+    {""gold"":""run.v.06"",""candidate"":21},
+    {""gold"":""function.v.01"",""candidate"":22},
+    {""gold"":""range.v.01"",""candidate"":23},
+    {""gold"":""campaign.v.01"",""candidate"":24},
+    {""gold"":""play.v.18"",""candidate"":25},
+    {""gold"":""run.v.11"",""candidate"":26},
+    {""gold"":""tend.v.01"",""candidate"":27},
+    {""gold"":""run.v.13"",""candidate"":28},
+    {""gold"":""run.v.14"",""candidate"":29},
+    {""gold"":""run.v.15"",""candidate"":30},
+    {""gold"":""run.v.16"",""candidate"":31},
+    {""gold"":""prevail.v.03"",""candidate"":32},
+    {""gold"":""run.v.18"",""candidate"":33},
+    {""gold"":""run.v.19"",""candidate"":34},
+    {""gold"":""carry.v.15"",""candidate"":35},
+    {""gold"":""ply.v.03"",""candidate"":37},
+    {""gold"":""hunt.v.01"",""candidate"":38},
+    {""gold"":""race.v.02"",""candidate"":39},
+    {""gold"":""move.v.13"",""candidate"":40},
+    {""gold"":""melt.v.01"",""candidate"":41},
+    {""gold"":""run.v.23"",""candidate"":42},
+    {""gold"":""run.v.26"",""candidate"":43},
+    {""gold"":""run.v.33"",""candidate"":44},
+    {""gold"":""run.v.28"",""candidate"":45},
+    {""gold"":""ladder.v.01"",""candidate"":46},
+    {""gold"":""run.v.32"",""candidate"":47},
+    {""gold"":""run.v.31"",""candidate"":48},
+    {""gold"":""run.v.27"",""candidate"":49},
+    {""gold"":""run.v.25"",""candidate"":50},
+    {""gold"":""run.v.24"",""candidate"":51},
+    {""gold"":""run.v.30"",""candidate"":52},
+    {""gold"":""run.v.29"",""candidate"":53},
+    {""gold"":""guide.v.05"",""candidate"":54}
+  ]
+}"
+run,judge/opus/wn-suitcase,wn-suitcase,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{""pairs"":[{""gold"":""bag.n.06"",""candidate"":1}]}"
+run,judge/opus/wn-trophy,wn-trophy,judge,Claude Opus 5.5,GPT-6.2 Sol,2026-12-06,medium,"{""pairs"":[{""gold"":""trophy.n.01"",""candidate"":2},{""gold"":""trophy.n.02"",""candidate"":1}]}"
+run,judge/gpt/cyc-assertions,cyc-assertions,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"```json
+{""cyc-cat"":[{""match"":""exact"",""reason"":""(#$isa #$Cat #$BiologicalSpecies) matches after removing #$""},{""match"":""missing"",""reason"":""Candidate has genls Cat Feline, which is not the same constant as FelisGenus""},{""match"":""missing"",""reason"":""No genls to NonPersonAnimal""},{""match"":""missing"",""reason"":""No superTaxons assertion""}],
+""cyc-planet"":[{""match"":""missing"",""reason"":""isa Planet Collection is weaker than ExistingObjectType""},{""match"":""missing"",""reason"":""AstronomicalBody is not PlanetaryBody""},{""match"":""missing"",""reason"":""No genls to RoundObject""}],
+""cyc-cityofparisfrance"":[{""match"":""missing"",""reason"":""isa ParisFrance City is not FrenchCommune""},{""match"":""missing"",""reason"":""capitalCity of France is a case relation, not isa CapitalCityOfRegion""}],
+""cyc-eatingevent"":[{""match"":""missing"",""reason"":""EventType is not CumulativeEventType""},{""match"":""missing"",""reason"":""No isa ProcessType""},{""match"":""missing"",""reason"":""genls Action is not ConsumingFoodOrDrink, and the food rule is related but not this claim""}],
+""cyc-buying"":[{""match"":""missing"",""reason"":""EventType is not TemporalObjectType""},{""match"":""missing"",""reason"":""CommercialTransaction is not BuyingActivity""},{""match"":""missing"",""reason"":""No MonetaryExchangeOfUserRights""},{""match"":""missing"",""reason"":""No requiredActorSlots buyingPerformer""},{""match"":""missing"",""reason"":""No requiredActorSlots sellingPerformer""},{""match"":""missing"",""reason"":""No requiredArg1Pred totalCharge""}],
+""cyc-container"":[{""match"":""missing"",""reason"":""Collection is weaker than ExistingObjectType""},{""match"":""missing"",""reason"":""No Container-Underspecified""},{""match"":""missing"",""reason"":""No ContainerShapedObject""},{""match"":""missing"",""reason"":""PartiallyTangible is not Hollow""},{""match"":""missing"",""reason"":""No requiredArg1Pred objectHasBase""}],
+""cyc-suitcase"":[{""match"":""missing"",""reason"":""Collection is weaker than ExistingObjectType""},{""match"":""missing"",""reason"":""No genls Box-Container""},{""match"":""exact"",""reason"":""(#$genls #$Suitcase #$Luggage) matches""}],
+""cyc-spoon"":[{""match"":""exact"",""reason"":""(#$isa #$Spoon #$ExistingObjectType) matches""},{""match"":""missing"",""reason"":""No FluidReservoir""},{""match"":""missing"",""reason"":""EatingUtensil is a different constant from FoodUtensil""}],
+""cyc-bottle"":[{""match"":""missing"",""reason"":""Collection is not ArtifactTypeByGenericCategory""},{""match"":""missing"",""reason"":""Container is not FluidReservoir""},{""match"":""missing"",""reason"":""No HollowCylindricalObject""},{""match"":""missing"",""reason"":""No PackagingContainerProduct""}],
+""cyc-covers_generic"":[{""match"":""missing"",""reason"":""Only an existential use of covers-Physical; no isa CoveragePredicate""},{""match"":""missing"",""reason"":""No irreflexivity""},{""match"":""missing"",""reason"":""No genlPreds touches-Directly""},{""match"":""missing"",""reason"":""No arity assertion""}],
+""cyc-nero"":[{""match"":""exact"",""reason"":""(#$isa #$NeroTheCat #$Cat) matches""}],
+""cyc-cat-animal"":[{""match"":""exact"",""reason"":""(#$genls #$Cat #$Animal) matches""}],
+""cyc-atmospheres"":[{""match"":""missing"",""reason"":""Reference quantifies over all Atmospheres, each covering some Planet. Candidate reverses this to every Planet having a covering atmosphere, and uses covers rather than covers-Generic""}],
+""cyc-daughter"":[{""match"":""missing"",""reason"":""No general rule that people love their children""},{""match"":""missing"",""reason"":""No rule linking a loved one's achievement to happiness; the candidate's pride rule is case-specific""},{""match"":""missing"",""reason"":""The pride-to-smile rule is not happiness-to-smile""},{""match"":""missing"",""reason"":""First step appears only inside a specific rule, not as a significant achievement""},{""match"":""missing"",""reason"":""No rule that observers learn what happened and who did it""},{""match"":""missing"",""reason"":""daughterOf is used but never stated to imply being a child""}]}
+```"
+run,judge/gpt/cyc-atmospheres-guide,cyc-atmospheres-guide,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""cyc-atmospheres"": [{""match"": ""equivalent"", ""reason"": ""Candidate states that for every Planet there exists an Atmosphere that covers it. This matches the guide's intended reading. The expansion argument order (atmosphere covers planet) is correct, and 'covers' stands in for covers-Generic as the same covering relation.""}]}"
+run,judge/gpt/wn-bank,wn-bank,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""bank.n.01"",""candidate"":1},{""gold"":""depository_financial_institution.n.01"",""candidate"":2},{""gold"":""bank.n.03"",""candidate"":3},{""gold"":""bank.n.04"",""candidate"":4},{""gold"":""bank.n.05"",""candidate"":5},{""gold"":""bank.n.06"",""candidate"":6},{""gold"":""bank.n.07"",""candidate"":7},{""gold"":""savings_bank.n.02"",""candidate"":8},{""gold"":""bank.n.09"",""candidate"":9},{""gold"":""bank.n.10"",""candidate"":10},{""gold"":""bank.v.01"",""candidate"":11},{""gold"":""bank.v.02"",""candidate"":12},{""gold"":""bank.v.03"",""candidate"":13},{""gold"":""bank.v.04"",""candidate"":14},{""gold"":""bank.v.05"",""candidate"":15},{""gold"":""deposit.v.02"",""candidate"":16},{""gold"":""bank.v.07"",""candidate"":17},{""gold"":""trust.v.01"",""candidate"":18}]}"
+run,judge/gpt/wn-fit,wn-fit,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""fit.n.01"",""candidate"":1},{""gold"":""fit.n.03"",""candidate"":2},{""gold"":""paroxysm.n.01"",""candidate"":3},{""gold"":""burst.n.03"",""candidate"":4},{""gold"":""suit.v.01"",""candidate"":5},{""gold"":""fit.v.02"",""candidate"":6},{""gold"":""meet.v.05"",""candidate"":7},{""gold"":""fit.v.04"",""candidate"":9},{""gold"":""fit.v.05"",""candidate"":10},{""gold"":""match.v.01"",""candidate"":11},{""gold"":""equip.v.01"",""candidate"":12},{""gold"":""match.v.05"",""candidate"":13},{""gold"":""fit.a.01"",""candidate"":14},{""gold"":""fit.s.01"",""candidate"":15},{""gold"":""fit.a.03"",""candidate"":16}]}"
+run,judge/gpt/wn-light,wn-light,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""light.n.01"",""candidate"":1},{""gold"":""light.n.02"",""candidate"":2},{""gold"":""light.n.03"",""candidate"":3},{""gold"":""luminosity.n.01"",""candidate"":4},{""gold"":""light.n.05"",""candidate"":5},{""gold"":""light.n.06"",""candidate"":6},{""gold"":""light.n.07"",""candidate"":7},{""gold"":""light.n.08"",""candidate"":8},{""gold"":""light.n.09"",""candidate"":13},{""gold"":""light.n.10"",""candidate"":9},{""gold"":""sparkle.n.01"",""candidate"":14},{""gold"":""light.n.12"",""candidate"":10},{""gold"":""inner_light.n.01"",""candidate"":12},{""gold"":""light.n.14"",""candidate"":11},{""gold"":""lighter.n.02"",""candidate"":15},{""gold"":""light.v.01"",""candidate"":16},{""gold"":""light_up.v.05"",""candidate"":17},{""gold"":""alight.v.01"",""candidate"":18},{""gold"":""ignite.v.01"",""candidate"":19},{""gold"":""fall.v.20"",""candidate"":20},{""gold"":""unhorse.v.01"",""candidate"":21},{""gold"":""light.a.01"",""candidate"":22},{""gold"":""light.a.02"",""candidate"":23},{""gold"":""light.a.03"",""candidate"":26},{""gold"":""light.a.04"",""candidate"":27},{""gold"":""light.a.05"",""candidate"":28},{""gold"":""light.a.06"",""candidate"":29},{""gold"":""unaccented.s.01"",""candidate"":37},{""gold"":""light.s.02"",""candidate"":33},{""gold"":""light.s.03"",""candidate"":31},{""gold"":""clean.s.02"",""candidate"":38},{""gold"":""light.s.05"",""candidate"":39},{""gold"":""light.s.06"",""candidate"":30},{""gold"":""light.a.13"",""candidate"":24},{""gold"":""light.a.14"",""candidate"":25},{""gold"":""abstemious.s.01"",""candidate"":35},{""gold"":""light.s.10"",""candidate"":42},{""gold"":""light.s.11"",""candidate"":46},{""gold"":""light.s.12"",""candidate"":34},{""gold"":""idle.s.03"",""candidate"":44},{""gold"":""light.s.15"",""candidate"":47},{""gold"":""light.s.16"",""candidate"":43},{""gold"":""easy.s.08"",""candidate"":40},{""gold"":""lightly.r.02"",""candidate"":48}]}"
+run,judge/gpt/wn-run,wn-run,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""run.n.01"",""candidate"":1},{""gold"":""test.n.05"",""candidate"":2},{""gold"":""footrace.n.01"",""candidate"":3},{""gold"":""streak.n.01"",""candidate"":4},{""gold"":""run.n.05"",""candidate"":5},{""gold"":""run.n.06"",""candidate"":6},{""gold"":""run.n.07"",""candidate"":16},{""gold"":""run.n.08"",""candidate"":10},{""gold"":""run.n.09"",""candidate"":9},{""gold"":""run.n.10"",""candidate"":8},{""gold"":""rivulet.n.01"",""candidate"":11},{""gold"":""political_campaign.n.01"",""candidate"":12},{""gold"":""run.n.13"",""candidate"":13},{""gold"":""discharge.n.06"",""candidate"":14},{""gold"":""run.n.15"",""candidate"":7},{""gold"":""run.n.16"",""candidate"":15},{""gold"":""run.v.01"",""candidate"":17},{""gold"":""scat.v.01"",""candidate"":18},{""gold"":""run.v.03"",""candidate"":19},{""gold"":""operate.v.01"",""candidate"":20},{""gold"":""run.v.05"",""candidate"":21},{""gold"":""run.v.06"",""candidate"":22},{""gold"":""function.v.01"",""candidate"":23},{""gold"":""range.v.01"",""candidate"":24},{""gold"":""campaign.v.01"",""candidate"":25},{""gold"":""play.v.18"",""candidate"":26},{""gold"":""run.v.11"",""candidate"":27},{""gold"":""tend.v.01"",""candidate"":28},{""gold"":""run.v.13"",""candidate"":29},{""gold"":""run.v.14"",""candidate"":30},{""gold"":""run.v.15"",""candidate"":31},{""gold"":""run.v.16"",""candidate"":32},{""gold"":""prevail.v.03"",""candidate"":33},{""gold"":""run.v.18"",""candidate"":34},{""gold"":""run.v.19"",""candidate"":35},{""gold"":""carry.v.15"",""candidate"":36},{""gold"":""run.v.21"",""candidate"":37},{""gold"":""guide.v.05"",""candidate"":38},{""gold"":""run.v.23"",""candidate"":39},{""gold"":""run.v.24"",""candidate"":40},{""gold"":""run.v.25"",""candidate"":41},{""gold"":""run.v.26"",""candidate"":42},{""gold"":""run.v.27"",""candidate"":43},{""gold"":""run.v.28"",""candidate"":44},{""gold"":""run.v.29"",""candidate"":45},{""gold"":""run.v.30"",""candidate"":46},{""gold"":""run.v.31"",""candidate"":47},{""gold"":""run.v.32"",""candidate"":48},{""gold"":""run.v.33"",""candidate"":49},{""gold"":""run.v.34"",""candidate"":50},{""gold"":""ply.v.03"",""candidate"":51},{""gold"":""hunt.v.01"",""candidate"":52},{""gold"":""race.v.02"",""candidate"":53},{""gold"":""move.v.13"",""candidate"":54},{""gold"":""melt.v.01"",""candidate"":55},{""gold"":""ladder.v.01"",""candidate"":56},{""gold"":""run.v.41"",""candidate"":57}]}"
+run,judge/gpt/wn-suitcase,wn-suitcase,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""bag.n.06"",""candidate"":1}]}"
+run,judge/gpt/wn-trophy,wn-trophy,judge,GPT-6.2 Sol,Claude Opus 5.5,2026-12-06,medium,"{""pairs"":[{""gold"":""trophy.n.01"",""candidate"":2},{""gold"":""trophy.n.02"",""candidate"":1}]}"
+licence_notice,,,,,,,,"OpenCyc Knowledge Base © 2001–2010 Cycorp, Inc. CC BY 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). OWL assertions rendered as CycL, comments rendered as plain text.
+
+Berkeley FrameNet 1.7, International Computer Science Institute (https://framenet.icsi.berkeley.edu/). CC BY 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Fillmore and Baker (2010), A Frame Semantic Approach to Lexicon and Grammar (https://doi.org/10.1093/oxfordhb/9780199544004.013.0013). Grouping or excerpting is indicated in the entry.
+
+WordNet Release 3.0
+
+This software and database is being provided to you, the LICENSEE, by
+Princeton University under the following license.  By obtaining, using
+and/or copying this software and database, you agree that you have
+read, understood, and will comply with these terms and conditions.:
+
+Permission to use, copy, modify and distribute this software and
+database and its documentation for any purpose and without fee or
+royalty is hereby granted, provided that you agree to comply with
+the following copyright notice and statements, including the disclaimer,
+and that the same appear on ALL copies of the software, database and
+documentation, including modifications that you make for internal
+use or for distribution.
+
+WordNet 3.0 Copyright 2006 by Princeton University.  All rights reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED ""AS IS"" AND PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE
+OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT
+INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR
+OTHER RIGHTS.
+
+The name of Princeton University or Princeton may not be used in
+advertising or publicity pertaining to distribution of the software
+and/or database.  Title to copyright in this software, database and
+any associated documentation shall at all times remain with
+Princeton University and LICENSEE agrees to preserve same."
