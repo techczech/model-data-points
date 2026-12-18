@@ -1,0 +1,139 @@
+---
+import {readFileSync} from 'node:fs';
+const {marker} = Astro.props;
+const match = marker.match(/pangram-(\w+)\.csv">([^<]+)/);
+const kind = match?.[1] ?? 'verdicts';
+const title = match?.[2] ?? 'How did the detectors classify the ten texts written entirely by AI?';
+const file = '2026-12-18-anagram-pangram-' + (kind === 'verdicts' ? 'results' : kind) + '.csv';
+// These four fixed-schema exports consist of unquoted numbers and category labels.
+const [header, ...lines] = readFileSync('data/' + file, 'utf8').trim().split(/\r?\n/);
+const fields = header.split(',');
+const rows = lines.map(line => {
+  const cells = line.split(',');
+  if (cells.length !== fields.length || line.includes('"')) throw Error('Unexpected row in ' + file);
+  return Object.fromEntries(fields.map((f,i) => [f,cells[i]])) as Record<string,string>;
+});
+const overview = kind === 'verdicts';
+const keys = overview ? ['anagram','p4','p3'] : ['p3','p4','anagram'];
+const names:Record<string,string> = {anagram:'Anagram 400M',p3:'Pangram 3.3.2',p4:'Pangram 4.0'};
+const labels = overview ? ['Human','Mixed','AI'] : ['Human','AI-assisted','AI-generated'];
+const generated = rows.filter(r => r.version?.endsWith('-rewrite'));
+const example = generated.find(r => r.sample === '1' && r.version === 'astra-rewrite')!;
+const positions = ['start','q1','middle','q3','end'];
+const lengths = ['75','150','300'];
+const outcomes = ['Excerpt alone labelled Mixed or AI','At least part of the insertion marked','Whole document labelled Mixed or AI'];
+---
+<figure class="detector" id={'chart-'+kind}>
+  <figcaption>{title}</figcaption>
+  {(overview || kind === 'results') && keys.map(key => {
+    const assisted = Number(example[key === 'anagram' ? 'assisted' : key+'_assisted']);
+    const ai = Number(example[key === 'anagram' ? 'generated' : key+'_ai']);
+    const values = overview
+      ? labels.map(label => generated.filter(r => r[key+'_verdict'] === label).length)
+      : [1-assisted-ai,assisted,ai];
+    if (overview && values.reduce((a,b)=>a+b,0)!==10) throw Error('Expected ten document verdicts');
+    return <div class="comparison">
+      <div class="name"><strong>{names[key]}</strong>{!overview && <b>{example[key+'_verdict']}</b>}</div>
+      <div class="stack" aria-hidden="true">{values.map(v=><i style={{width: (v*(overview?10:100))+'%'}}/>)}</div>
+      <div class="key">{labels.map((label,i)=><span>{label} <b>{overview ? values[i] : Math.round(values[i]*100)+'%'}</b></span>)}</div>
+    </div>
+  })}
+  {kind === 'edits' && <div class="pairs">
+    {['English','Czech'].map(language=><table>
+      <caption>{language}</caption>
+      <thead><tr><th>Text</th><th>Astra</th><th>Instant</th></tr></thead>
+      <tbody>{rows.filter(r=>r.language===language).map(r=><tr>
+        <th scope="row">{r.sample}</th>{[r.astra,r.instant].map(score=>{
+          const ratio=Number(score)/Number(r.original);
+          return <td style={{'--fill':100*Math.log(ratio)/Math.log(30)+'%'}}>{ratio.toFixed(2)}×</td>
+        })}
+      </tr>)}</tbody>
+    </table>)}
+  </div>}
+  {kind === 'positions' && <div class="matrix">
+    <div class="places" aria-hidden="true"><span>Words</span>{['Start','¼','Middle','¾','End'].map(p=><span>{p}</span>)}</div>
+    {rows.filter(r=>r.case==='baseline').map(base=><div class="places">
+      <strong>{base.passage_words}<span> words</span></strong>
+      {positions.map((p,i)=>{
+        const r=rows.find(r=>r.sample===base.sample && r.case===p)!;
+        const fraction=Number(r.flagged_insert)/Number(r.assessed_insert);
+        return <div class:list={["cell",{skipped:r.status!=="assessed"}]} style={r.status==='assessed'?{'--tint':(fraction*52)+'%'}:{}}>
+          <span class="hidden-label">{['Start','Quarter','Middle','Three quarters','End'][i]} </span>
+          {r.status==='assessed'? <><b>{Math.round(fraction*100)}%</b><span>{r.verdict}</span></> : <span>Skipped</span>}
+        </div>
+      })}
+    </div>)}
+  </div>}
+  {kind === 'length' && <div class="lengths">
+    <div>Number of cases out of ten at each length</div>
+    {outcomes.map((label,i)=><div class="outcome">
+      <strong>{label}</strong>
+      {lengths.map(length=>{
+        const runs=rows.filter(r=>r.length===length && r.status==='assessed' && r.treatment!=='original' && r.context===(i===0?'alone':'inserted'));
+        if (runs.length!==10) throw Error('Expected ten excerpts per condition');
+        const count=runs.filter(r=>i===1 ? Number(r.flagged_in)>0 : ['AI','Mixed'].includes(r.verdict)).length;
+        return <div>{length} words<b>{count}</b><div class="track"><i style={{width:count*10+'%'}}/></div></div>
+      })}
+    </div>)}
+  </div>}
+  <a href={'/data/'+file}>Download {({verdicts:'document verdicts',results:'passage shares',edits:'window means',positions:'position results',length:'excerpt results'} as Record<string,string>)[kind]} (CSV)</a>
+</figure>
+<style>
+.detector{--teal:#16877e;--purple:#a28ad9;--blue:#4269b8;margin:1.4rem 0 2rem;container-type:inline-size;font-variant-numeric:tabular-nums;line-height:1.35}
+figcaption{font:bold 1.25rem/1.23 Georgia,serif;margin-bottom:.8rem;text-wrap:balance}
+figure>a{display:inline-block;margin-top:1rem;text-underline-offset:.18em}
+.comparison+.comparison{margin-top:1.35rem}
+.name,.key,.stack{display:flex;justify-content:space-between}
+.stack,.track{overflow:hidden;border-radius:.3rem;margin:.4rem 0}
+.stack{height:1.4rem}
+i{display:block;background:var(--teal);height:100%}
+.stack i:nth-child(2),.key span:nth-child(2)::before{background:var(--purple)}
+.stack i:last-child,.key span:last-child::before,.outcome:nth-child(3) i{background:var(--blue)}
+.key span::before{content:'';display:inline-block;width:.65em;height:.65em;background:var(--teal);border-radius:50%;margin-right:.33em}
+.key span:last-child{text-align:right}
+.key span:nth-child(2){text-align:center}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.4rem}
+table{border-spacing:.25rem;border-collapse:separate;background:none;font-size:1rem}
+caption{text-align:left;padding:.25rem;font-weight:bold}
+td,th{border:none;background:none;text-align:center;padding:.4rem .15rem;vertical-align:middle}
+th:first-child{width:17%;text-align:left}
+td{width:41.5%;border-radius:.25rem;font-weight:600;background:linear-gradient(to right,color-mix(in srgb,var(--blue) 30%,var(--paper)) var(--fill),var(--card) var(--fill))}
+td:last-child{--blue:var(--teal)}
+.places{display:grid;grid-template-columns:4rem repeat(5,minmax(0,1fr));text-align:center;align-items:center;gap:.3rem;margin-top:.3rem}
+.places strong span,.hidden-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.cell{display:grid;align-content:center;align-self:stretch;padding:.55rem 0;border-radius:.35rem;background:color-mix(in srgb,var(--teal) var(--tint,0%),var(--paper))}
+.cell.skipped{background:var(--sec)}
+.outcome{margin-top:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem 1rem;text-align:center}
+.outcome strong{grid-column:1/-1;text-align:left}
+.outcome b{display:block;font-size:1.25rem}
+.track{height:.65rem;background:var(--bd)}
+@container(max-width:28rem){
+  .key{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+  .key b{display:block}
+  #chart-results .key{display:flex;flex-direction:column}
+  #chart-results .key span{text-align:left}
+  #chart-results .key b{float:right}
+  .places{grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem}
+  .places>span:first-child{display:none}
+  .places strong{grid-column:1/-1;text-align:left;margin:.4rem 0 .1rem}
+  .places strong span{position:static;clip-path:none;width:auto;height:auto}
+  .places .cell{padding:.5rem 0}
+  .outcome{column-gap:.4rem}
+}
+@container(max-width:20rem){
+  .places:first-child{display:none}
+  .places{grid-template-columns:1fr}
+  .places .cell{display:flex;justify-content:space-between;padding:.32rem}
+  .cell span,.cell b{flex:1;text-align:center}
+  .cell .hidden-label{position:static;clip-path:none;width:auto;height:auto;flex:1.4;text-align:left;padding-left:.3rem}
+}
+@container(max-width:16rem){
+  .outcome,.key{display:block}
+  .key span,.key span:last-child,.key span:nth-child(2){display:block;text-align:left}
+  .key b{display:inline}
+  .cell,.name{flex-wrap:wrap}
+  .cell span,.cell b{min-width:100%}
+  table{table-layout:fixed}
+  td,th{overflow-wrap:anywhere}
+}
+</style>

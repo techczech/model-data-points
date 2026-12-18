@@ -1,6 +1,6 @@
 ---
 id: 2026-12-09-olmicro-checkpoint-learning
-title: "Olmicro 275M across training checkpoints"
+title: "Does a language model get better at the same question as it trains?"
 date: 2026-12-09
 task_type: local-models
 models:
@@ -9,13 +9,13 @@ models:
     open_weights: true
     access: local
     version: "Released checkpoint branches from step zero through the long-context final"
-purpose: Observe how held-out text loss and the probability of a single next token change during training.
+purpose: "If a model gets better at predicting text on average, does it also get better at completing a familiar sentence? We tried “The capital of the Czech Republic is” on successive versions of [Olmicro 275M](https://huggingface.co/allenai/olmicro-275m-base) saved during training."
 context: "M3 Ultra Mac Studio, MPS, PyTorch 2.11.0 and Transformers 5.15.1."
 method: >-
   Measured next-token cross-entropy across 4,333 scored tokens of NASA prose released
   after the model. Ran the same five completion prompts at 17 checkpoints with greedy decoding.
   The table shows selected checkpoints for the prompt The capital of the Czech Republic is.
-headline: "The chance of Prague fell from 9.45% at step 4,000 to 0.80% at step 6,000 even as text loss fell."
+headline: "Between steps 4,000 and 6,000, Olmicro predicted the astronomy articles better overall. Yet the probability it gave “Prague” as the next word fell from 9.45% to 0.80%."
 results:
   columns: [Checkpoint, Held-out loss in nats per token, "Probability of Prague", First decoded token]
   rows:

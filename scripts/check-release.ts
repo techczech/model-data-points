@@ -44,7 +44,7 @@ try {
       records.comparisons.push({path,width,old:!!baseline,new:true});
     }
   }
-  await p.goto(current+'/search/');assert.equal(await p.locator('main li').count(),entryCount+2);await nojs.close();passed('JavaScript off: 16 routes render, all PNGs load; no page overflow on desktop/phone');
+  await p.goto(current+'/search/');assert.equal(await p.locator('main li').count(),entryCount+2);await nojs.close();passed('JavaScript off: all entry routes render, all PNGs load; no page overflow on desktop/phone');
   const ctx=await browser.newContext({colorScheme:'light',reducedMotion:'reduce'});const page=await ctx.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(current);await page.locator('.js').waitFor();await contrast(page);passed('Light theme text contrast: body, cards, labels, chips, links and logo meet 4.5:1');
   // keyboard open/containment/Esc/focus return for both dialogs.
@@ -66,6 +66,13 @@ try {
   passed('Existing model/open/year filters retain URL state and results');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');await page.locator('[data-open-keys]').click();assert.equal(await page.locator('#keys-dlg').evaluate(d=>getComputedStyle(d).animationName),'none');await page.keyboard.press('Escape');
   await page.locator('[data-open-keys]').click();assert.equal(await page.locator('#keys-dlg').evaluate(el=>getComputedStyle(el).animationName),'none');await page.keyboard.press('Escape');passed('Reduced motion: instant scrolling and no dialog animation');
+  await page.goto(current+'/anagram-pangram/');
+  assert.equal(await page.locator('main figure.detector').count(),5);
+  assert.equal(await page.locator('#chart-positions .cell').count(),25);
+  assert.deepEqual(await page.locator('#chart-verdicts .key b').allTextContents(),['0','4','6','0','2','8','7','3','0']);
+  assert.deepEqual(await page.locator('#chart-length .outcome b').allTextContents(),['10','9','10','5','7','9','0','0','5']);
+  assert.equal(await page.getByRole('link',{name:'Anagram',exact:true}).first().getAttribute('href',{timeout:3000}),'https://huggingface.co/cal-data-audit/anagram-detector');
+  passed('Anagram model link, verdicts, placements and paired excerpts');
   await page.goto(current+'/coding-agent-token-usage/');
   assert.equal(await page.locator('.body-md img').count(),1);assert(await page.locator('.body-md img').evaluate((i:any)=>i.naturalWidth>0));
   await page.locator('.toc-m summary').click();await page.locator('#results').scrollIntoViewIfNeeded();await page.waitForFunction(()=>!!document.querySelector('.toc-m [aria-current="location"]'));passed('Usage chart loads; server-rendered contents and current-section observer work');
@@ -86,7 +93,7 @@ try {
   passed('Dark and forced-colours screenshots; explicit light overrides dark system');
   const enlarged=await browser.newContext({reducedMotion:'reduce'});const large=await enlarged.newPage();
   for(const width of [1280,390]){await large.setViewportSize({width,height:900});for(const path of paths){await large.goto(current+path);const normal=await large.evaluate(()=>parseFloat(getComputedStyle(document.body).fontSize));await large.addStyleTag({content:'html{font-size:200%}'});const doubled=await large.evaluate(()=>parseFloat(getComputedStyle(document.body).fontSize));assert.equal(doubled,normal*2);assert.equal(await large.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${path} overflows with 200% text at ${width}`);}}
-  await large.screenshot({path:join(dir,'text-200-percent-phone.png'),fullPage:true});await enlarged.close();passed('200% browser text: body doubles on 16 routes; no page overflow at desktop/phone widths');
+  await large.screenshot({path:join(dir,'text-200-percent-phone.png'),fullPage:true});await enlarged.close();passed('200% browser text: body doubles on all entry routes; no page overflow at desktop/phone widths');
   const blocked=await browser.newContext();await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage blocked');}}));const b=await blocked.newPage();await b.goto(current);await b.locator('[data-theme-set=dark]').click();assert.equal(await b.locator('html').getAttribute('data-theme'),'dark');await b.locator('[data-open-keys]').click();await b.locator('[data-single-keys]').uncheck();await b.keyboard.press('Escape');await b.keyboard.press('/');assert.equal(await b.locator('dialog[open]').count(),0);await b.keyboard.press('Control+k');assert(await b.locator('#search-dlg').evaluate((d:any)=>d.open));await blocked.close();passed('Throwing storage: theme, page, shortcut off switch and Ctrl+K work');
   records.passed=true;
 } catch(error) {records.passed=false;records.error=String(error);throw error;}

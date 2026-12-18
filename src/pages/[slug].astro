@@ -1,7 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AnagramFigure from '../components/AnagramFigure.astro';
 import {getEntries,entryHTML,NAME} from '../lib/content';
 export function getStaticPaths(){return getEntries().map(entry=>({params:{slug:entry.slug},props:{entry}}));}
 const {entry}=Astro.props;
+const html = entryHTML(entry);
+// Keep normal source links in the Markdown edition. Only enhance this article's charts.
+const parts = entry.slug === 'anagram-pangram'
+  ? html.split(/(<!--anagram-verdicts-->|<p><a href="\.\.\/data\/2026-12-18-anagram-pangram-(?:results|edits|positions|length)\.csv">[^<]+<\/a><\/p>)/)
+  : [html];
 ---
-<BaseLayout title={`${entry.title} · ${NAME}`} description={entry.headline} entry={entry} cite><main id="main" class="wrap entry" style="padding-top:2.5rem"><Fragment set:html={entryHTML(entry)} /></main></BaseLayout>
+<BaseLayout title={`${entry.title} · ${NAME}`} description={entry.headline} entry={entry} cite>
+  <main id="main" class="wrap entry" style="padding-top:2.5rem">
+    {parts.map((part, i) => i % 2 ? <AnagramFigure marker={part} /> : <Fragment set:html={part} />)}
+  </main>
+</BaseLayout>

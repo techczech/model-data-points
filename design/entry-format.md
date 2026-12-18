@@ -2,6 +2,17 @@
 
 One Markdown file per data point in `entries/`, named `YYYY-MM-DD-short-slug.md`. YAML frontmatter holds the structured fields; the body holds the prose sections shown on the entry page.
 
+## What a reader should learn from the opening
+
+Assume the reader has never seen the experiment or the model. Can they explain what we tried, why we tried it and what happened from the opening alone?
+
+- Name the question or practical decision. Explain what the model does, why we chose it and what we compared it with. Link its name in the purpose to the official model card, paper or documentation. Include the URL in the sources too.
+- Describe the inputs in ordinary language. Give their origin, size, selection, exclusions and any variants made from the same source. A safe concrete example often helps more than the machine specification.
+- Say what each model received, what changed, what stayed fixed and how we judged success. Keep known properties of the inputs separate from labels the model predicted.
+- Write the headline so it makes sense on the index and in the feed. Give the finding, units and denominator. Preserve distinctions that could change the conclusion. For example, of ten texts written entirely by AI, Anagram called six AI and four Mixed. Combining these categories would obscure the answer.
+- Show a meaningful comparison beside the result using labelled values and a common scale. Keep the table or downloadable data. Explain what counts, what a higher value means and what the sample cannot establish. For a single qualitative observation, show the evidence in words.
+- Read the finished page at phone width and check that the reader can find the source of a result without searching through the repository.
+
 ## Frontmatter fields
 
 | Field | Type | Meaning |
@@ -16,10 +27,10 @@ One Markdown file per data point in `entries/`, named `YYYY-MM-DD-short-slug.md`
 | `models[].open_weights` | true or false | Whether the weights can be downloaded. |
 | `models[].access` | api, local or cli | How it was run. |
 | `models[].version` | string | Version, revision or size, where known. |
-| `purpose` | string | Why it was tested. |
-| `context` | string | Hardware, data and anything else a reader needs to judge the result. |
+| `purpose` | string | What the model does, its primary link and why the test matters. |
+| `context` | string | What the test used, where the data came from and relevant hardware. |
 | `method` | string | Short account of what was done. |
-| `headline` | string | One sentence with the main result. |
+| `headline` | string | A self-contained main result with counts or units. |
 | `results` | table | `columns` (list) and `rows` (list of lists); the page renders it as a table. Use `pending` for missing values. |
 | `caveats` | list of strings | Limits of the test (n=1, shared machine, and so on). |
 | `suggests` | string | One or two factual sentences on what this means for choosing a model. |
@@ -29,6 +40,8 @@ One Markdown file per data point in `entries/`, named `YYYY-MM-DD-short-slug.md`
 Publication rules: no private content, personal names, machine names, file paths or plan prices. Numbers only where text would expose private material.
 
 ## Build and publication
+
+For a bar chart sourced directly from the results table, add the entry ID and exact column names to `SPECS` in `src/lib/outcome-charts.ts`. Choose the rows, units and denominator deliberately. The tests check that each selected chart renders. For a worked example, see the Olmo comparison. Use a separate figure when the question needs a different visual form.
 
 Run `bun run check` after editing; `bun run build` is the canonical Astro build. The entry format and stable date-free URL do not change. RSS uses `headline` as its full summary, `date` as publication date, and task/status labels as categories. Keep source filenames stable; source-listed CSV/SVG files are copied to `/data/` at build time. The old Python build command remains a compatibility launcher for existing methods.
 

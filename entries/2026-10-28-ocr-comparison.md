@@ -24,10 +24,7 @@ models:
     open_weights: true
     access: cli
     version: "3.1.9 (MinerU2.5-Pro model)"
-purpose: >-
-  Decide whether a new OCR model is worth adding to a PDF-to-Markdown
-  workflow for academic papers, which already uses Docling by default and
-  MinerU for maths-heavy papers.
+purpose: "Would [Unlimited-OCR 2](https://huggingface.co/baidu/Unlimited-OCR-2) improve the way we convert academic PDFs to Markdown? We compared its speed and accuracy with [Docling](https://github.com/docling-project/docling), our usual tool, and [MinerU](https://github.com/opendatalab/MinerU), which we used for papers with a lot of mathematics."
 context: >-
   10 academic papers, 174 pages: three two-column journal papers, two
   table-heavy papers, two maths-heavy papers, one scanned 1967 book chapter,
@@ -67,5 +64,8 @@ suggests: >-
   10 times slower again.
 status: complete
 sources:
+  - https://huggingface.co/baidu/Unlimited-OCR-2
+  - https://github.com/docling-project/docling
+  - https://github.com/opendatalab/MinerU
   - data/2026-10-28-ocr-comparison-timings.csv
 ---

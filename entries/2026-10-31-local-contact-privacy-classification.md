@@ -14,9 +14,7 @@ models:
     open_weights: true
     access: local
     version: "17B-16E text, MLX 8-bit"
-purpose: >-
-  Test whether a local model can distinguish contacts requiring redaction from
-  public generic contacts, placeholders and numbers that are not contact data.
+purpose: "Can a local model decide which contact details to remove? We tested [Gemma 4 12B](https://ollama.com/library/gemma4:12b) and [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) on invented examples, including personal details, generic public contacts, placeholders and unrelated numbers."
 context: >-
   Apple M3 Ultra desktop, 512 GiB unified memory, 32 CPU cores, shared workload.
   Forty-eight entirely synthetic labelled excerpts; twenty describe third-party contacts.
@@ -26,9 +24,7 @@ method: >-
   and confidence below 0.90 default to redact. One server slot, 2048-token
   context, four CPU threads, GPU offload. Each request was followed by a pause
   at least as long as its inference time. No prompt tuning or retries.
-headline: >-
-  Gemma 4 12B made 29 of 48 correct decisions and kept 0 of 20 third-party
-  contacts. Llama 4 Scout made 45 of 48 but kept 3 of 20, each at confidence 1.00.
+headline: "Llama made 45 of 48 correct decisions but left three of 20 third-party contacts visible. Gemma made only 29 correct decisions but removed all 20 third-party contacts."
 results:
   columns: [Model, Class accuracy, Decision accuracy, Third-party class misses, Unsafe third-party keeps, Request time (s), Whole run (s)]
   rows:
@@ -49,5 +45,7 @@ suggests: >-
   the safe one. Neither result establishes a safe automatic release gate.
 status: complete
 sources:
+  - https://ollama.com/library/gemma4:12b
+  - https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
   - data/2026-10-31-local-contact-privacy-classification-scores.csv
 ---

@@ -9,9 +9,7 @@ models:
     open_weights: true
     access: local
     version: "acestep-v15-turbo, MIT licence, MLX backend, 8 inference steps, LM planning off"
-purpose: >-
-  First try of an open music model: can it make usable background music for a
-  108-second voiced cartoon locally, and how fast?
+purpose: "Can [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5), an open music model, produce background music for a 108-second cartoon on a laptop? We timed it and checked whether a speech recogniser could still pick out the dialogue over the music."
 context: >-
   Apple M4 Max laptop, 128 GB unified memory. Model weights about 11 GB in
   total, downloaded once over a slow home connection (about 1 MB/s).

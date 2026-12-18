@@ -9,10 +9,10 @@ models:
     open_weights: false
     access: api
     version: muse-video-2.0
-purpose: Check timing and preservation of fixed details during motion.
+purpose: "Could [Muse Video 2](https://dev.meta.ai/docs/muse-video) animate part of a painting while keeping the lettering readable? That would let an editor use the generated shot without having to animate the labelled object separately."
 context: Four distinct painted reference images. One request also supplied an audio excerpt.
 method: Requested three six-second shots and one four-second insert. Probed the MP4 streams and sampled frames once a second.
-headline: All four shots returned at 720p and 24 fps. A moving indicator reached the requested mark while five labels remained legible in sampled frames.
+headline: "In the shot with a moving indicator, it reached the requested mark and all five labels stayed legible in the frames we checked. The four shots totalled 22 seconds at 720p and 24 frames per second."
 results:
   columns: [Measure, Result]
   rows:

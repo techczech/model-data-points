@@ -24,11 +24,7 @@ models:
     open_weights: false
     access: cli
     version: "wrote the period and genre reference sheets"
-purpose: >-
-  An earlier set of 600 draft English translations of cuneiform tablets was made
-  50 tablets per session with nine outputs requested per tablet. Test whether
-  one tablet per call, translation alone, or a staged process would give better
-  translations.
+purpose: "For [600 draft translations](https://wedgewise.pages.dev) of cuneiform tablets, [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) had worked in batches of 50 with nine outputs per tablet. Would translating one tablet at a time, requesting only a translation, or adding a separate critique and revision improve the results?"
 context: >-
   26 tablets from public CDLI data that have published translations, 496
   aligned lines, shown on the public site https://wedgewise.pages.dev. The same
@@ -47,10 +43,7 @@ method: >-
   Each candidate was judged in its own fresh session under a letter code, and
   the key to the codes was kept away from the judge until all verdicts were
   written.
-headline: >-
-  The staged process gave a net gain of 12 of 496 lines, while a second
-  judgement of identical drafts disagreed on 47 lines; batching, and asking for
-  nine outputs at once, did not hurt.
+headline: "Critique and revision gave a net improvement on 12 of 496 lines. The judge changed its verdict on 47 lines when it saw identical drafts twice. That makes the apparent gain hard to interpret."
 results:
   columns: [Candidate, Same, Minor difference, Different, Declined, "Different, Old Babylonian", "Different, Ur III"]
   rows:
@@ -77,6 +70,7 @@ suggests: >-
   method.
 status: complete
 sources:
+  - https://platform.claude.com/docs/en/about-claude/models/overview
   - data/2026-11-20-cuneiform-drafting-process-pilot-overall.csv
   - data/2026-11-20-cuneiform-drafting-process-pilot-different-by-group.csv
   - https://wedgewise.pages.dev

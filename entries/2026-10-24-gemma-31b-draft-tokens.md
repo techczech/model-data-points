@@ -9,9 +9,7 @@ models:
     open_weights: true
     access: local
     version: "gemma4:31b, quantised weights, through Ollama, with a draft component for multi-token prediction"
-purpose: >-
-  Measure how the number of draft tokens (multi-token prediction) changes
-  generation speed for a local model used for batch text processing.
+purpose: "Can [Gemma 4 31B](https://ollama.com/library/gemma4:31b) process a batch of catalogue entries faster if it predicts several tokens ahead? We varied how many tokens it could draft at a time."
 context: >-
   Gemma 4 31B served through Ollama on an NVIDIA DGX Spark. Three real inputs
   from a cataloguing task, each sent twice per setting. The run date is not
@@ -21,9 +19,7 @@ method: >-
   was sent twice at each setting, with warm-up requests excluded. Median
   generation speed and median request time (excluding reported model load)
   were recorded, and the outputs were scored on 6 automated checks.
-headline: >-
-  With the draft-token setting at 0, 3 and 5, median speed was 10.6, 32.6 and
-  41.3 tokens per second; each setting passed 4 of 6 checks.
+headline: "Median speed rose from 10.6 tokens per second with drafting off to 32.6 with three draft tokens and 41.3 with five. All three settings passed the same four of six checks."
 results:
   columns: [Draft setting, Median generation speed (tokens/s), Median request time (s), Automated checks passed]
   rows:
@@ -39,5 +35,6 @@ suggests: >-
   workload, and 5 was faster than 3. The checks did not show a quality
   difference between the settings.
 status: complete
-sources: []
+sources:
+  - https://ollama.com/library/gemma4:31b
 ---

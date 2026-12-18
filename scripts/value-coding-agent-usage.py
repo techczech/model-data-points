@@ -193,10 +193,10 @@ def main():
     sources += ['https://alignment.openai.com/auto-review/']
     fm = dict(id=ID, title="One heavy user's coding-agent token usage, ranked full weeks", date='2026-11-17', task_type='coding',
         models=[dict(name=m, provider='Anthropic' if m.startswith('claude-') else 'OpenAI', open_weights=False, access='cli', version=m) for m in models],
-        purpose='Measure retained Claude Code and Codex token usage by model and token type, including cached tokens, and value it at public API list prices.',
+        purpose='What would one person’s use of Claude Code and Codex cost at public API rates? We applied published prices to the tokens in the logs, including [cached tokens](https://platform.claude.com/docs/en/about-claude/pricing).',
         context='One heavy user across several machines. No session text or account identifiers are published.',
         method='Use three consecutive full weeks for both tools; separately report Claude Code over eight full weeks. Publish each window ranked by value, with no chronological ordering or dates. Value disjoint token categories at standard short-context API rates checked on 17 November; leave unknown prices blank. All-retained totals are secondary.',
-        headline=f'Three consecutive full weeks: {money(dollars)} of priced API-equivalent value across three full weeks; median {money(full_median)}/week, mean {money(full_mean)}/week, {cache_share:.2f}% from cached categories.',
+        headline=f'Over three full weeks, the tokens we could price came to {money(dollars)} at API rates. Cached categories accounted for {cache_share:.2f}%. The user paid for subscriptions. The estimate is separate from the actual bill.',
         results=dict(columns=['Window', 'Tool', 'Recorded tokens (including unpriced)', 'Priced API-equivalent value (USD)', 'Unpriced tokens'], rows=tool_rows),
         caveats=caveats, suggests='Cached tokens account for much of this workload and must be included in any API-rate comparison. These logs describe the volume and model mix of one user; they do not measure output quality, productivity or subscription savings.',
         status='partial', sources=sources)

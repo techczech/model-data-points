@@ -14,10 +14,10 @@ models:
     open_weights: false
     access: cli
     version: gpt-6.2-sol via Codex CLI 0.174.0, medium effort
-purpose: Take a first look at which parts of selected hand-built knowledge and lexical entries two models reproduce from short cues.
+purpose: "How much of a hand-built reference work can a language model reproduce from a short cue? We gave [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) and [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) a word, concept or example and checked the answers against entries in three resources for language and knowledge."
 context: Ten OpenCyc 2010 examples, three CycL guide examples, one worked inference with six default axioms, four FrameNet 1.7 frames and six Princeton WordNet 3.0 lemmas.
 method: One generation per item and model, using a concept or English sentence, the lexical units for one frame, or one lemma. Each model judged the other's Cyc claims and WordNet sense pairings in fresh calls. FrameNet used normalised label matching.
-headline: In this exploratory run the models recovered 131 and 137 of 141 WordNet senses, and 11 and 6 of 40 selected Cyc assertions.
+headline: "Given six words, Opus reproduced 131 of 141 WordNet meanings and Sol reproduced 137. For 40 statements from the Cyc knowledge base, the corresponding counts were 11 and six."
 results:
   columns: [Model, Cyc assertions, First-step axioms, FrameNet labels, WordNet senses]
   rows:
@@ -31,6 +31,8 @@ caveats:
 suggests: The examples are a starting point for separating recall of a reference entry from the ability to construct a sensible alternative. How often either model can do those things remains open.
 status: complete
 sources:
+  - https://platform.claude.com/docs/en/about-claude/models/overview
+  - https://developers.openai.com/api/docs/models/gpt-6.2-sol
   - https://github.com/therohk/opencyc-kb/blob/main/opencyc-2010-08-15-readable.owl.gz
   - https://www.qrg.northwestern.edu/nextkb/IntroOpenCycOnt.pdf
   - https://arxiv.org/abs/2308.04445

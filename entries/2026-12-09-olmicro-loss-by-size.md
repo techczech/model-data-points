@@ -1,6 +1,6 @@
 ---
 id: 2026-12-09-olmicro-loss-by-size
-title: "Olmicro held-out text loss by model size"
+title: "How well did five sizes of Olmicro predict the same three articles?"
 date: 2026-12-09
 task_type: local-models
 models:
@@ -9,14 +9,14 @@ models:
     open_weights: true
     access: local
     version: "275M, 450M, 810M, 1.4B and 2.7B long-context finals"
-purpose: Compare prediction loss for all five released Olmicro sizes on one shared text sample.
-context: "M3 Ultra Mac Studio, paired with the data from the Olmicro technical report."
+purpose: "A larger model takes more resources to run. How much better did the larger [Olmicro models](https://allenai.org/papers/olmicro#page=7) predict the next piece of text in articles published after their release?"
+context: "We used three NASA articles about astronomy. At 4,333 points we measured how much probability each model gave the token that actually came next. Lower average loss means better prediction. The tests ran on an M3 Ultra Mac Studio."
 method: >-
   Scored the same 4,333 next-token targets from three NASA articles published
   after the model release. Used 512-token windows and float32 inference on MPS.
   Parameter counts and training tokens come from Table 3 of the technical report.
   Benchmark averages come from Table 16. The same text was scored at the end of pre-training.
-headline: "Measured loss fell from 3.155 to 2.460 nats per token across the five final checkpoints."
+headline: "Each larger model predicted the sample better. Average loss fell from 3.155 nats per token for the smallest model to 2.460 for the largest. The larger models had also seen more training text."
 results:
   columns: [Model, Total parameter count, Total training tokens, Loss at end of pre-training (nats/token), Loss at long-context final (nats/token), Ai2 benchmark average]
   rows:

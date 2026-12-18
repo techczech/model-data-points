@@ -20,9 +20,7 @@ models:
     provider: Anthropic
     open_weights: false
     access: cli
-purpose: >-
-  Find which model writes the clearest public copy for a specialist reader with
-  no knowledge of AI, and whether the four writers differ in ways that matter.
+purpose: "Which of four models could explain six research pages most clearly? We had two other models, [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), read each version in the role of a specialist with no knowledge of AI."
 context: >-
   Six pages of a public website, 7,822 words in the original. Each writer
   rewrote the same pages from the same inputs and rules. Each set was read by
@@ -34,10 +32,7 @@ method: >-
   was asked, what it returned, how that was checked and the main finding, and
   quoted every sentence it did not understand. Scores were recorded per set and
   reader, along with word counts.
-headline: >-
-  No writer clearly won: the four sets differed less from one another than the
-  two readers differed in strictness, and no set produced pages a cold reader
-  would read to the end.
+headline: "The two model readers differed more in their scores than the four writers did. Neither reader said it would finish all six pages by any writer."
 results:
   columns: ["Writer", "Words", "Reader", "Understanding (0-10)", "Willing to keep reading (0-10)", "Said back in full (of 30)", "Not understood (sentences)", "Read to the end (of 6)"]
   rows:
@@ -61,6 +56,8 @@ suggests: >-
   at length, so each needs a different check.
 status: complete
 sources:
+  - https://platform.claude.com/docs/en/about-claude/models/overview
+  - https://developers.openai.com/api/docs/models/gpt-6-luna
   - https://github.com/techczech/preprint-archives-ai-methods-demo/blob/main/research/copy-writer-comparison/results.md
 ---
 

@@ -9,9 +9,7 @@ models:
     open_weights: false
     access: api
     version: "gpt-5.5-pro-2026-04-23, Responses API"
-purpose: >-
-  Record what happens when a request to a reasoning model sets a maximum
-  output length that the model's reasoning alone can use up.
+purpose: "When we set an output limit to control costs, how much room does [GPT-5.5 Pro](https://developers.openai.com/api/docs/models/gpt-5.5-pro) have left for its answer after reasoning?"
 context: >-
   Two requests to the Responses API in a cost-controlled consultation. Costs
   are at the provider's list rates of $30 per million input tokens and $180
@@ -20,9 +18,7 @@ method: >-
   The first request used medium reasoning and max_output_tokens of 6,000. A
   second request on a revised problem used high reasoning and no output cap.
   Status, token usage, time and visible text were recorded from the response.
-headline: >-
-  With max_output_tokens at 6,000, all 6,000 tokens went to reasoning and no
-  text came back; an uncapped run took 542 s and 22,828 output tokens.
+headline: "In one request the model spent all 6,000 available tokens on reasoning and returned no answer. On a different problem without a cap, it used 19,793 tokens for reasoning and 3,035 for the answer."
 results:
   columns: [Request, Reasoning setting, Output cap, Status, Time, Input tokens, Output tokens, Reasoning tokens, Visible answer tokens, Approximate cost]
   rows:
@@ -37,5 +33,6 @@ suggests: >-
   The uncapped run used more than three times the capped limit on reasoning
   alone.
 status: complete
-sources: []
+sources:
+  - https://developers.openai.com/api/docs/models/gpt-5.5-pro
 ---

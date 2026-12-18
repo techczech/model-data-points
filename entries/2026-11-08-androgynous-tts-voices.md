@@ -24,9 +24,7 @@ models:
     open_weights: true
     access: local
     version: "parselmouth"
-purpose: >-
-  Two cartoon characters with no gender needed voices that are neither male-
-  nor female-coded but still distinct from each other.
+purpose: "Two cartoon characters needed distinct voices that could each sound male or female. We tried [Qwen3-TTS VoiceDesign](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16) and used a [speech classifier](https://huggingface.co/alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech) to check how it labelled the lines."
 context: >-
   Apple M4 Max laptop. 32 lines of dialogue (17 for one character, 15 for the
   other). The classifier was checked first on two earlier, clearly gendered
@@ -40,11 +38,7 @@ method: >-
   gender" shift per voice (formant ratio and pitch median, grid search) was
   chosen so the classifier's verdicts split about evenly across that voice's
   lines.
-headline: >-
-  The classifier lands near 0 or 1 on whole lines even when the casting take
-  scored 0.44-0.49, so ambiguity had to be set per voice, not per line: one
-  small fixed shift moved the share of lines heard as female from 28% and 97%
-  to 47% for both voices.
+headline: "Before adjustment the classifier gave the two voices average female probabilities of 0.28 and 0.97. After one fixed adjustment per voice, it classified 47% of each voice’s lines as female. We did not measure how listeners perceived them."
 results:
   columns: [Step, Voice A, Voice B]
   rows:

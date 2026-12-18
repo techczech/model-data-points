@@ -9,9 +9,7 @@ models:
     open_weights: false
     access: cli
     version: "requested model muse-wonder-full-1.0; reasoning effort medium"
-purpose: >-
-  Check whether the Muse CLI could complete a bounded code review without
-  stopping for tool approval.
+purpose: "Could [Muse Code](https://dev.meta.ai/docs/muse-code) review a change to an application without stopping to ask for tool approval? We gave it read-only access to the source and checked whether it returned a review."
 context: >-
   One source-only review of an application code change. The reviewer could
   read the project but had shell, write, web, reminder and user-input tools
@@ -20,8 +18,7 @@ method: >-
   Run muse exec with explicit approval-mode never, approval-judge off and
   per-run Contributor mode on. Keep the sandbox enabled. Collect the CLI exit
   status, review output and recorded approval-request count.
-headline: >-
-  The source-only review completed with exit code 0 and no approval requests.
+headline: "The one unattended run returned a review with no approval requests. We checked completion only. We did not score the review’s quality."
 results:
   columns: [Run, Exit code, Approval requests, Review returned]
   rows:
@@ -40,6 +37,7 @@ suggests: >-
   tasks need separate evidence.
 status: complete
 sources:
+  - https://dev.meta.ai/docs/muse-code
   - data/2026-10-28-muse-cli-unattended-review-results.csv
 ---
 

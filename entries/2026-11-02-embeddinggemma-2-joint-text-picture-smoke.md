@@ -9,9 +9,7 @@ models:
     open_weights: true
     access: local
     version: "Revision 914f7f89, 768 dimensions, sentence-transformers on MPS, float32"
-purpose: >-
-  Check that one local model places words and pictures in a shared space well
-  enough for a single search over mixed items, before relying on it in a desktop app.
+purpose: "Could a desktop app search pictures and writing together? [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) represents both as lists of numbers that we can compare. We tried seven searches across a collection of six items."
 context: >-
   Apple M4 Max laptop, 128 GiB unified memory. Six made-up items in one index:
   three drawn pictures of a coloured shape on white, and three one-sentence
@@ -20,9 +18,7 @@ method: >-
   Pinned revision downloaded, then all items embedded through the app's own
   local call, batch size 8. Seven written queries used the SearchQuery prompt.
   Ranking by cosine similarity over all six items. No tuning; each query run once.
-headline: >-
-  All seven queries put the right item first, four of them searching words for
-  a picture, with top scores of 0.74 to 0.80 against 0.55 to 0.64 for the runner-up.
+headline: "All seven searches ranked the intended item first. Four found a picture from a written description. For instance, “something round and red” found the red circle."
 results:
   columns: [Query, Right item, Top score, Runner-up score]
   rows:
@@ -43,7 +39,8 @@ suggests: >-
   Enough to build on for a shared text and picture index on one Mac. It says
   nothing yet about quality on real archives, which needs its own test.
 status: complete
-sources: []
+sources:
+  - https://huggingface.co/google/embeddinggemma-2
 ---
 
 The model loaded through a pinned local snapshot with no remote code. Scores for text and pictures were close enough to compare in one list on this small set. That may not hold on a real collection, so a real search also ranks text and picture matches separately and combines the ranks.

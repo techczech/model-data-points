@@ -29,9 +29,7 @@ models:
     open_weights: false
     access: cli
     version: "checked every reviewer claim"
-purpose: >-
-  Find out whether Opus 5.5 using fewer tokens would make it cheaper than
-  Sonnet 5.5 on tasks Sonnet could already do.
+purpose: "Could [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) use few enough tokens to cost less than Sonnet 5.5 on the same five software tasks?"
 context: >-
   Five real tasks from app development. The Sonnet side was the build that had
   originally been accepted. Opus rebuilt each task from the same starting
@@ -41,10 +39,7 @@ method: >-
   against a rubric (1 to 5) without knowing which model built it, then
   compared the pair side by side. Fable 5.1 checked each of the 86 claims the
   reviewers made.
-headline: >-
-  At list prices Opus cost $9.02 against $3.78 for Sonnet (2.4 times); blind
-  review scores were close (3.30 and 3.40 against 3.27 and 3.23). One build
-  per cell.
+headline: "At list prices the five builds cost $9.02 with Opus and $3.78 with Sonnet. The two reviewers gave similar scores when judging each build separately, but preferred Opus in nine of ten side-by-side judgements."
 results:
   columns: [Measure, Sonnet 5.5, Opus 5.5]
   rows:
@@ -71,5 +66,6 @@ suggests: >-
   prices and did not score clearly higher on the rubric. The pilot is too
   small to settle the question of token efficiency.
 status: complete
-sources: []
+sources:
+  - https://platform.claude.com/docs/en/about-claude/models/overview
 ---

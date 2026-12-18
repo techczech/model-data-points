@@ -5,10 +5,10 @@ date: 2026-12-15
 task_type: other
 models:
   - {name: Lyria 4, provider: Google, open_weights: false, access: api, version: lyria-4}
-purpose: Check whether an editor can use the written song plan to time an animation.
+purpose: "[Lyria 4](https://ai.google.dev/gemini-api/docs/music-generation) produces a song plan as well as a recording. Can an editor time an animation from the plan before hearing the song?"
 context: One English song with supplied lyrics and performance directions. The prompt requested a duration of 4 minutes 40 seconds.
 method: Compare the requested length with the duration in the returned plan and the MP3 duration measured by ffprobe.
-headline: The plan specified 280 seconds. The MP3 ran 4.744 seconds shorter.
+headline: "The plan matched the requested 4 minutes 40 seconds. The recording ended 4.744 seconds early, enough to leave almost five seconds of animation without music."
 results:
   columns: [Measurement, Seconds]
   rows:

@@ -19,9 +19,7 @@ models:
     open_weights: true
     access: cli
     version: "3.1.9 (MinerU2.5-Pro model)"
-purpose: >-
-  Find out how well OCRia-1 preserves numbers, table layout and equations
-  when converting academic PDFs to Markdown, compared with two existing tools.
+purpose: "[OCRia-1](https://ollama.com/llamaindex/ocria-1) converts page images into text. Can it preserve the numbers, layout and equations in academic papers? We compared its Markdown output with [earlier runs of Docling and MinerU](https://datapoints.semanticmachines.fyi/ocr-comparison/) on the same papers."
 context: >-
   The same 10 academic documents totalled 174 pages. They included two-column
   papers, two table-heavy papers, two maths-heavy papers, one scanned book

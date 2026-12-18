@@ -19,8 +19,8 @@ models:
     open_weights: true
     access: local
     version: Olmo-3-7B-Think
-purpose: Compare continuations, instruction following and generated reasoning among three releases with a common base.
-context: "M3 Ultra Mac Studio, MPS, bfloat16 PyTorch 2.11.0 and Transformers 5.15.1."
+purpose: "How often does a model finish its answer before it runs out of space? We gave three versions of Olmo 3 the same limit. [Base](https://huggingface.co/allenai/Olmo-3-1025-7B) continues a text, [Instruct](https://huggingface.co/allenai/Olmo-3-7B-Instruct) follows instructions and [Think](https://huggingface.co/allenai/Olmo-3-7B-Think) also generates reasoning that uses up part of the allowance."
+context: "Each version received the same seven prompts. We counted how many responses ended within 512 new tokens, including reasoning. The models ran on an M3 Ultra Mac Studio with MPS, bfloat16, PyTorch 2.11.0 and Transformers 5.15.1."
 method: >-
   Ran seven prompts through each model with greedy decoding and a common cap of
   512 new tokens. Base received the raw prompt. Instruct and Think used their

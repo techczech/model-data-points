@@ -14,10 +14,10 @@ models:
     open_weights: false
     access: api
     version: gemini-nano-banana-3
-purpose: Check whether three fictional adults retain distinctive clothing and faces when their positions change.
+purpose: "Can an illustrator use a group portrait to put the same three people in a new scene? We checked where ImageGen and [Nano Banana 3](https://ai.google.dev/gemini-api/docs/image-generation) placed them and which way they faced. We also looked at distinctive clothing and faces."
 context: One painted group portrait and two prompts. Both tools received identical input images at each stage.
 method: Each tool made a sheet of four views per person. Both then received the OpenAI sheet and the original portrait and were asked to swap the outer characters in a new scene. One visual assessment per output.
-headline: Both tools swapped the two outer characters correctly. Only Nano Banana 3 turned all three upward views to the requested side.
+headline: "Both tools swapped the two outer characters correctly. For the three views looking up and to the left, Nano Banana 3 got the direction right in all three and ImageGen in none."
 results:
   columns: [Tool, Portraits, Upward views facing screen left, Correct outer positions in scene]
   rows:

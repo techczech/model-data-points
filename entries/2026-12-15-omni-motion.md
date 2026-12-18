@@ -9,10 +9,10 @@ models:
     open_weights: false
     access: api
     version: gemini-omni-1.2-flash
-purpose: Measure output duration, frame counts and token use for short illustrated scenes.
+purpose: "To plan an edit and estimate [video costs](https://ai.google.dev/gemini-api/docs/pricing), we needed to know how much footage and how many video tokens to allow for each five-second request to Gemini Omni 1.2 Flash."
 context: Five fictional paintings, each with two different motion prompts.
 method: Ten sequential Interactions API requests with 720p and five seconds specified. Read usage from each response and probed the saved video streams.
-headline: All ten clips returned 120 frames each, with 28,960 video tokens per clip.
+headline: "All ten clips lasted the requested five seconds. Each contained 120 frames and used 28,960 video tokens, with additional tokens for the input and the model’s reasoning."
 results:
   columns: [Measure, Total]
   rows:

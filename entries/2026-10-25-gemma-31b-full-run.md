@@ -9,10 +9,7 @@ models:
     open_weights: true
     access: local
     version: "gemma4:31b, 30.7B parameters, Q4_K_M quantisation, Ollama 0.40.4"
-purpose: >-
-  Process a full archive of radio programme transcripts (20,389 minutes of
-  audio, already transcribed) with a local model, and record how long it takes
-  and how many tokens it uses.
+purpose: "How long would it take [Gemma 4 31B](https://ollama.com/library/gemma4:31b) to process a whole radio archive on one computer? We counted time and tokens for 508 documents covering 20,389 minutes of audio that had already been transcribed."
 context: >-
   508 transcript documents split into 1,136 chunks, processed on an NVIDIA
   DGX Spark through Ollama. Settings: context 24,576 tokens, at most 4,096
@@ -44,5 +41,6 @@ suggests: >-
   per second for 17 hours, so a job of about 10 million tokens took most of a
   day. Speed was steady across the three stages.
 status: complete
-sources: []
+sources:
+  - https://ollama.com/library/gemma4:31b
 ---

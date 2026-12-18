@@ -19,9 +19,7 @@ models:
     open_weights: false
     access: cli
     version: "gpt-6-luna, run with codex exec"
-purpose: >-
-  Decide which model should be the default for computer-use checks (opening a
-  page or an app, looking at it, and reporting what is wrong).
+purpose: "Which model should we use to open a page or an app, inspect it and report defects? We compared [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/models/overview), [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) on the same two jobs."
 context: >-
   Two scripted jobs. The first was a local web page with 5 planted defects and
   2 traps. The second was a desktop app built with Electron, controlled over
@@ -34,10 +32,7 @@ method: >-
   the deterministic scorer. Wall-clock time and tokens were recorded per run.
   The desktop-app job was run twice because the first prompt was faulty (see
   caveats); the table shows the second run.
-headline: >-
-  On the web-page check Haiku scored 0.95 in 23.4 s, Luna 0.9 in 43.6 s and
-  Terra 0.9 in 46.7 s; on the desktop-app check all three scored 1.0 in 35.1 s,
-  47.9 s and 40.0 s.
+headline: "Haiku was fastest on both jobs. On the web page it scored 0.95 out of 1 against 0.90 for Luna and Terra. All three scored 1 on the revised desktop test."
 results:
   columns: [Job, Model, Failed runs of 3, Median quality, Defect recall, False defects, Median time, Median tokens]
   rows:
@@ -60,5 +55,8 @@ suggests: >-
   the fastest on both. The two OpenAI models took roughly twice as long on the
   web-page job, and Terra used about three times the tokens.
 status: complete
-sources: []
+sources:
+  - https://platform.claude.com/docs/en/about-claude/models/overview
+  - https://developers.openai.com/api/docs/models/gpt-6.1-terra
+  - https://developers.openai.com/api/docs/models/gpt-6-luna
 ---

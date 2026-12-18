@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, basename, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { outcomeCharts } from './outcome-charts';
 import { parseDocument, visit, isScalar } from 'yaml';
 import { micromark } from 'micromark';
 import { gfm, gfmHtml } from 'micromark-extension-gfm';
@@ -72,17 +73,25 @@ export const paragraphs=(s:string)=>s.trim().split(/\n\s*\n/).map(p=>`<p>${e(p.t
 export function renderMarkdown(s:string){return micromark(s,{extensions:[gfm()],htmlExtensions:[gfmHtml()]}).replaceAll(/<table>[\s\S]*?<\/table>/g,m=>`<div class="tw">${m}</div>`);}
 export function chips(models:Model[]){return [...new Map(models.map(m=>[m.name,m])).values()].map(m=>`<span class="chip ${m.open_weights?'open':'closed'}" title="${m.open_weights?'Open weights':'Closed'}">${e(m.name)} · ${m.open_weights?'open':'closed'}</span>`).join('');}
 export function withTOC(html:string){
+ // Keep links to published sections working after renaming their headings.
+ const anchors = new Map([
+   ['Why run this test?', 'purpose'], ['What we tested', 'context'], ['How we tested it', 'method'],
+   ['Limits of the test', 'caveats'], ['Why did a fully AI-written text get a Mixed verdict?', 'what-the-verdicts-conceal']
+ ]);
  const used=new Set(['main','cite','cite-text']);const heads:{id:string;text:string}[]=[];
- html=html.replace(/<h([23])>(.*?)<\/h\1>/g,(_,level,text)=>{const base=text.replace(/<[^>]*>/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';let id=base,i=2;while(used.has(id))id=`${base}-${i++}`;used.add(id);heads.push({id,text});return `<h${level} id="${id}">${text}</h${level}>`;});
+ html=html.replace(/<h([23])>(.*?)<\/h\1>/g,(_,level,text)=>{const base=anchors.get(text)||text.replace(/<[^>]*>/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';let id=base,i=2;while(used.has(id))id=`${base}-${i++}`;used.add(id);heads.push({id,text});return `<h${level} id="${id}">${text}</h${level}>`;});
  return `<details class="toc-m"><summary>Contents</summary><nav aria-label="Contents"><ol>${heads.map(h=>`<li><a href="#${h.id}">${h.text}</a></li>`).join('')}</ol></nav></details>`+html;
 }
 export function entryHTML(x:Entry){
- const models=x.models.map(m=>`<tr><td>${e(m.name)}${m.version?' <span class="dim">('+e(m.version)+')</span>':''}</td><td>${e(m.provider)}</td><td>${m.open_weights?'Open weights':'Closed'}</td><td>${ACCESS[m.access]}</td></tr>`).join('');
+ const modelRows=x.models.map(m=>`<tr><td>${e(m.name)}${m.version?' <span class="dim">('+e(m.version)+')</span>':''}</td><td>${e(m.provider)}</td><td>${m.open_weights?'Open weights':'Closed'}</td><td>${ACCESS[m.access]}</td></tr>`).join('');
  const results=x.results.rows.map(row=>'<tr>'+row.map(v=>`<td>${String(v).trim().toLowerCase()==='pending'?'<span class="pending">pending</span>':e(v)}</td>`).join('')+'</tr>').join('');
+ const models=`<h2>Models tested</h2><div class="tw"><table><thead><tr><th>Model or tool</th><th>Provider</th><th>Open?</th><th>How run</th></tr></thead><tbody>${modelRows}</tbody></table></div>`;
+ const marker=x.slug==='anagram-pangram'?'<!--anagram-verdicts-->':'';
  return withTOC(`<h1>${e(x.title)}</h1><dl class="facts"><dt>Date</dt><dd>${dateLabel(x.date)}</dd><dt>Task type</dt><dd>${e(TASK_TYPES[x.task_type])}</dd><dt>Status</dt><dd>${x.status[0].toUpperCase()+x.status.slice(1)}</dd></dl>
- <h2>Models tested</h2><div class="tw"><table><thead><tr><th>Model or tool</th><th>Provider</th><th>Open?</th><th>How run</th></tr></thead><tbody>${models}</tbody></table></div>
- <h2>Purpose</h2>${paragraphs(x.purpose)}<h2>Context</h2>${paragraphs(x.context)}<h2>Method</h2>${paragraphs(x.method)}<h2>Results</h2><div class="headline">${e(x.headline)}</div><div class="tw"><table><thead><tr>${x.results.columns.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${results}</tbody></table></div>
- <h2>Caveats</h2><ul>${x.caveats.map(c=>`<li>${e(c)}</li>`).join('')}</ul><h2>What this suggests</h2>${paragraphs(x.suggests)}
+ <div class="finding"><div class="headline">${e(x.headline)}</div></div>
+ <h2>Why run this test?</h2>${renderMarkdown(x.purpose)}<h2>What we tested</h2>${paragraphs(x.context)}<h2>How we tested it</h2>${paragraphs(x.method)}<h2>Results</h2>${outcomeCharts(x.id,x.results)}${marker}<div class="tw"><table><thead><tr>${x.results.columns.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${results}</tbody></table></div>
+ <h2>Limits of the test</h2><ul>${x.caveats.map(c=>`<li>${e(c)}</li>`).join('')}</ul><h2>What this suggests</h2>${paragraphs(x.suggests)}
+ ${models}
  ${x._body?'<h2>More detail</h2><div class="body-md">'+renderMarkdown(x._body)+'</div>':''}
  <h2>Source</h2><p><a href="${GITHUB}/blob/main/entries/${x.id}.md">entries/${x.id}.md</a> in the GitHub repository (Markdown with YAML frontmatter).</p>${x.sources.length?'<ul>'+x.sources.map(s=>`<li><a href="${e(/^https?:\/\//.test(s)?s:GITHUB+'/blob/main/'+s)}">${e(s)}</a></li>`).join('')+'</ul>':''}`);
 }

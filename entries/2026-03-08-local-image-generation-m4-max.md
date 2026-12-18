@@ -14,9 +14,7 @@ models:
     open_weights: true
     access: local
     version: "20B parameters, 4-bit MLX build, Apache 2.0, run with mflux 0.16 or later"
-purpose: >-
-  Find out how long Qwen-Image takes to generate an image on Apple Silicon,
-  and how that compares with FLUX Klein.
+purpose: "How long would we have to wait for a single image on an Apple laptop? We timed two image generators, [Qwen-Image 2512](https://huggingface.co/Qwen/Qwen-Image-2512) and [FLUX.2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B), on the same machine."
 context: >-
   An Apple M4 Max computer with 128 GB of unified memory and 40 GPU cores. Both
   models were run through the mflux command-line tool, one image per setting,
@@ -45,5 +43,7 @@ suggests: >-
   1024 x 1024. The notes record that Qwen-Image renders text in images better,
   but that was not measured here.
 status: complete
-sources: []
+sources:
+  - https://huggingface.co/Qwen/Qwen-Image-2512
+  - https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
 ---

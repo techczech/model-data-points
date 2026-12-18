@@ -44,10 +44,7 @@ models:
     open_weights: true
     access: local
     version: "granite4.2:8b, 5.35 GB package"
-purpose: >-
-  Find out whether a smaller model on a modest computer could do the
-  discovery work (structured extraction from transcript excerpts) that a
-  Gemma 4 31B baseline was already doing in a cataloguing workflow.
+purpose: "Could a smaller model take over the catalogue work we used [Gemma 4 31B](https://ollama.com/library/gemma4:31b) for? We asked eight models to extract structured information from the same transcript excerpts and checked their format and quotations."
 context: >-
   Six identical excerpts from radio programme transcripts, one bounded request
   per excerpt per model, 48 scored requests in total (60,255 input tokens and
@@ -87,5 +84,6 @@ suggests: >-
   fastest model passed none. Speed and checks passed did not move together
   across the eight models.
 status: complete
-sources: []
+sources:
+  - https://ollama.com/library/gemma4:31b
 ---
