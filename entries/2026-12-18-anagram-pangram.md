@@ -20,40 +20,52 @@ models:
     access: api
     version: "4.0"
 purpose: >-
-  Can a local detector distinguish an AI edit of an existing text from a new
-  version written by AI from an outline?
+  Can a local detector distinguish an AI clarity edit from a new version
+  written from an outline? Can it identify a generated passage inside a longer text?
 context: >-
-  The first available set covers one English original and four versions based on it.
-  GPT-6 Astra and ChatGPT Instant each edited the original for clarity and separately
-  wrote a new version from the same outline without seeing the original prose.
+  Five English originals by one writer. GPT-6 Astra and ChatGPT Instant each
+  edited all five originals for clarity. Each model also wrote a new version
+  from a shared outline without seeing the original prose.
 method: >-
-  Anagram ran locally on the same files previously assessed by both versions
-  of Pangram. Input hashes were checked against the original records. The table
-  counts documents labelled Mixed or AI by each detector. Only the first five
-  verdicts were available for comparison when the connection to the scoring machine dropped.
+  Anagram ran locally on 25 files previously assessed by both Pangram versions.
+  We verified each file against its recorded hash. The table counts documents
+  labelled Mixed or AI. A separate experiment moved a generated passage to
+  five positions in each original.
 headline: >-
-  Anagram and Pangram 4 labelled both rewrites Mixed and both clarity edits Human.
-  Pangram 3 labelled all five documents Human.
+  Anagram and Pangram 4 flagged all ten rewrites and none of the ten AI clarity
+  edits. Pangram 3 flagged three rewrites and none of the edits.
 results:
-  columns: ["English texts", "Anagram 400M", "Pangram 3.3.2", "Pangram 4.0"]
+  columns: ["Texts labelled Mixed or AI", "Anagram 400M", "Pangram 3.3.2", "Pangram 4.0"]
   rows:
-    - ["First original", "0 of 1", "0 of 1", "0 of 1"]
-    - ["Its clarity edits", "0 of 2", "0 of 2", "0 of 2"]
-    - ["Its rewrites", "2 of 2", "0 of 2", "2 of 2"]
-    - ["All five originals", "pending", "0 of 5", "0 of 5"]
-    - ["All clarity edits", "pending", "0 of 10", "0 of 10"]
-    - ["All rewrites", "pending", "3 of 10", "10 of 10"]
+    - ["Originals", "0 of 5", "0 of 5", "0 of 5"]
+    - ["Clarity edits", "0 of 10", "0 of 10", "0 of 10"]
+    - ["Rewrites from outlines", "10 of 10", "3 of 10", "10 of 10"]
 caveats:
-  - "The first three rows cover a single source and are included in the full sample below them. All five originals come from one writer."
-  - "A Human verdict can include passages marked as AI-assisted. The detectors use different thresholds."
-  - "Anagram is intended for English. The Czech part of the earlier experiment is excluded."
+  - "All versions come from five originals. Each position test reuses the same passage five times."
+  - "Anagram skipped the 25 Czech files and one English insertion on language grounds. We excluded them from the relevant totals."
+  - "The detectors use different rules for assigning passage labels. Neither detector measures whether an edit preserves meaning."
 suggests: >-
-  Compare passage labels as well as document verdicts. On the Astra rewrite,
-  Anagram labelled 85% of the assessed text AI-assisted and 5% AI-generated.
-  Pangram 4 labelled 32% AI-assisted and 68% AI-generated. Both called the document Mixed.
-status: partial
+  Check which passages the detector marked before interpreting a Human verdict.
+  In ten of the 24 insertion cases Anagram assessed, it marked part or all of the
+  added passage while still labelling the document Human.
+status: complete
 sources:
   - data/2026-12-18-anagram-pangram-results.csv
+  - data/2026-12-18-anagram-pangram-positions.csv
   - https://anagram.cal-data-audit.org/
   - https://huggingface.co/cal-data-audit/anagram-detector
 ---
+
+## What the verdicts conceal
+
+Anagram and Pangram 4 agreed on 23 of 25 document verdicts. On two rewrites of the same original, Anagram returned Mixed and Pangram 4 returned AI. Across the ten rewrites, Anagram marked an average of 65% of the text generated and 21% assisted. Pangram 4 marked 90% generated and 9% assisted. Each document counts equally.
+
+Anagram marked no passage in the clarity edits. Yet its underlying assistance score rose for all ten edits compared with their own originals. We averaged segment scores by character length. The median rose from 0.000034 for originals to 0.000363 for edits. These small scores cannot establish authorship. We have no comparable set of human clarity edits.
+
+## Moving the same passage
+
+We took one passage of 147 to 188 words from each Astra rewrite and inserted it at five paragraph boundaries in the corresponding original. We also scored the five passages and the five originals separately. We counted assessed characters marked AI-assisted or AI-generated inside and outside the insertions.
+
+Anagram marked at least part of every insertion it assessed, and no surrounding original prose. For one 177-word passage, it marked 20% in the middle and 95% at the end. The whole document received Human both times.
+
+In another case, Anagram marked every assessed character of a 149-word passage in both positions. It labelled more of it assisted in the middle and more of it generated at the end. Assisted characters count half as much in the document score. Moving the passage took the score from 9.95% to 12.64%, across the 10% boundary between Human and Mixed.
