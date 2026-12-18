@@ -1,0 +1,11 @@
+english_set,measure,anagram_400m,pangram_3_3_2,pangram_4_0
+first_original,verdict,Human,Human,Human
+first_astra_edit,verdict,Human,Human,Human
+first_instant_edit,verdict,Human,Human,Human
+first_astra_rewrite,verdict,Mixed,Human,Mixed
+first_instant_rewrite,verdict,Mixed,Human,Mixed
+first_astra_rewrite,assisted_percent,85.3248,0,32.0294
+first_astra_rewrite,generated_percent,4.9490,0,67.9706
+originals_5,mixed_or_ai_count,pending,0,0
+clarity_edits_10,mixed_or_ai_count,pending,0,0
+rewrites_10,mixed_or_ai_count,pending,3,10
