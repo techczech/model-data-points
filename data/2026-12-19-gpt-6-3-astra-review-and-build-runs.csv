@@ -1,0 +1,29 @@
+test,model,reasoning,run_date,result,input_tokens,cached_input_tokens,output_tokens,reasoning_tokens,minutes,list_price_usd_cache_at_input_rate,list_price_usd_cache_at_cached_rate
+merge review (22 known problems),GPT-6.3 Astra,high,2026-12-18,5 found,1865014,1750144,6040,1969,2.5,15.16,1.86
+merge review (22 known problems),GPT-6.3 Astra,high,2026-12-18,6 found,2501603,2370304,6042,1901,2.9,20.25,2.24
+merge review (22 known problems),GPT-6.3 Astra,medium,2026-12-18,0 found (read no code),16631,8064,60,36,0.1,0.14,0.07
+merge review (22 known problems),GPT-6.3 Astra,medium,2026-12-18,3 found,367927,322304,1826,178,1.1,3.02,0.57
+merge review (22 known problems),GPT-6.2 Sol,high,2026-12-18,4 found,1296959,1185024,8140,4634,2.7,2.68,0.54
+merge review (22 known problems),Claude Fable 5.2,high,2026-12-13,4 found,3133475,2931132,70318,,12.9,27.88,6.78
+merge review (22 known problems),Claude Opus 5.5,high,2026-12-13,2 found,2972487,2825200,48530,,7.8,12.86,2.69
+merge review (22 known problems),Claude Opus 5.5,medium,2026-12-13,2 found,1448178,1343501,23203,,3.9,6.26,1.42
+merge review (22 known problems),Claude Opus 5.5,medium,2026-12-13,3 found,808111,720255,22678,,3.7,3.69,1.09
+merge review (22 known problems),Claude Sonnet 5.5,medium,2026-12-13,0 found,658060,591644,17001,,2.3,1.49,0.42
+merge review (22 known problems),Claude Sonnet 5.5,medium,2026-12-13,0 found,549451,488349,14185,,2.0,1.24,0.36
+"re-check of 10 earlier fixes, 3 new problems",GPT-6.3 Astra,high,2026-12-18,10 of 10 traced; 0 of 3 new,1049699,939136,4817,1391,1.9,8.59,1.45
+"re-check of 10 earlier fixes, 3 new problems",GPT-6.2 Sol,high,2026-12-18,10 of 10 traced; 0 of 3 new,856919,744704,7212,3266,2.1,1.79,0.45
+"re-check of 10 earlier fixes, 3 new problems",Claude Opus 5.5,high,2026-12-13,10 of 10 traced; 0 of 3 new,2231537,2100193,29840,,4.8,9.52,1.96
+"re-check of 10 earlier fixes, 3 new problems",Claude Opus 5.5,medium,2026-12-13,10 of 10 traced; 0 of 3 new,1548011,1461613,13974,,2.3,6.47,1.21
+"re-check of 10 earlier fixes, 3 new problems",Claude Fable 5.2,high,2026-12-13,10 of 10 traced; 1 of 3 new,3546868,3305827,73918,,12.7,31.33,7.53
+"re-check of 10 earlier fixes, 3 new problems",Claude Sonnet 5.5,medium,2026-12-13,7 of 10 traced; 0 of 3 new,587116,522789,8947,,1.2,1.26,0.32
+"clean-code control, usual brief",GPT-6.3 Astra,high,2026-12-18,"2 claims, none a defect; 1 blocking false alarm",876977,795264,3982,2121,2.0,7.18,1.13
+"clean-code control, usual brief",GPT-6.2 Sol,high,2026-12-18,"3 claims, none a defect; 2 blocking false alarms",623210,561408,6147,3739,2.0,1.31,0.3
+"clean-code control, neutral brief",GPT-6.3 Astra,high,2026-12-18,no findings,230770,193536,1118,439,0.7,1.89,0.42
+"clean-code control, neutral brief",GPT-6.2 Sol,high,2026-12-18,no findings,402287,333312,4302,2808,1.3,0.85,0.25
+table-repair build,GPT-6.3 Astra,high,2026-12-18,passes (scored from a replay of its edits),9257517,9118464,16408,4999,23.4,74.72,5.42
+table-repair build,GPT-6.3 Astra,persistent,2026-12-19,passes (scored from its saved changes),11046520,10926208,46054,31006,41.2,90.21,7.18
+table-repair build,GPT-6.2 Sol,high,2026-12-19,passes,7125527,7031808,31755,17334,13.0,14.57,1.91
+table-repair build,Claude Opus 5.5,high,2026-12-13,passes,722821,659184,28584,,4.5,3.46,1.09
+table-repair build,Claude Opus 5.5,medium,2026-12-13,passes,796927,741097,18662,,3.3,3.56,0.89
+table-repair build,Claude Sonnet 5.5,medium,2026-12-13,passes,312280,273536,8382,,1.6,0.71,0.22
+table-repair build,Claude Fable 5.2,high,2026-12-13,passes,1111402,1008561,43173,,7.6,10.62,3.36
