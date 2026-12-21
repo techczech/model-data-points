@@ -114,3 +114,7 @@ Maintainer docs, standing publication instructions and usage compatibility are c
 The migration results above record the original release. The approved privacy revision now removes the daily, machine-coverage and weekly/model usage downloads. The retained weekly CSV and SVG use independently ranked, undated weeks; headline model/token totals lose their date columns. Exact whole-window sufficient statistics support reproducible public regeneration without daily inputs. The entry, method and pipeline no longer reveal usage dates or machine types. Prices and their check dates, the publication date and all reported figures are retained.
 
 `bun run build` now rejects dated usage assets and per-day tables, including unlisted files under `data/`. The local collector writes ignored `.local-usage/` output. `bun run check` retains all original validation and adds public-rerun/privacy/local-valuation checks. A top-level 404 page disables Cloudflare Pages' SPA fallback so removed downloads return HTTP 404; `scripts/check-live.py` requires those three failures explicitly while retaining byte checks and HTTP 200 for published assets.
+
+## Local release check, 21 December 2026
+
+The release check now asks Chrome Guard for the newest installed Playwright headless shell when the resolver is present. Elsewhere, Playwright selects its own shell. The local run used build 1223 with the previously pinned build 1228 absent. `bun run check` passed and all 14 groups in `bun run check:release` passed, including 36 routes at both 390 and 1280 pixels.
