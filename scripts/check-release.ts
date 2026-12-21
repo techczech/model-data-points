@@ -1,16 +1,23 @@
 import { chromium } from 'playwright-core';
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, realpathSync, writeFileSync, existsSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import { getEntries, ROOT } from '../src/lib/content';
+// Without Chrome Guard, let Playwright use its own headless shell.
+const resolver = join(homedir(), 'gitrepos/_MACHINECONFIG/chrome-guard/resolve-headless-shell.sh');
+const executablePath = existsSync(resolver)
+  ? realpathSync(execFileSync(resolver, {encoding: 'utf8'}).trim())
+  : undefined;
+if (executablePath) assert.equal(basename(executablePath), 'chrome-headless-shell');
+
 const dir=join(ROOT,'.check/release');mkdirSync(dir,{recursive:true});
 const servers:any[]=[];
 function serve(root:string){const s=Bun.serve({hostname:'127.0.0.1',port:0,async fetch(req){let p=decodeURIComponent(new URL(req.url).pathname);if(p.endsWith('/'))p+='index.html';const f=Bun.file(join(root,p));return await f.exists()?new Response(f):new Response('Not found',{status:404});}});servers.push(s);return `http://127.0.0.1:${s.port}`;}
 const current=process.argv[2] || serve(join(ROOT,'site'));
 const baseline=existsSync(join(ROOT,'.check/old-site/index.html'))?serve(join(ROOT,'.check/old-site')):undefined;
-const executablePath=join(homedir(),'Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell');
-const browser=await chromium.launch({headless:true,...(existsSync(executablePath)?{executablePath}:{})});
+const browser=await chromium.launch({headless:true,executablePath});
 const records:Record<string,any>={target:current,checks:[],comparisons:[]};
 const passed=(name:string,detail:any=true)=>{records.checks.push({name,passed:true,detail});console.log(`PASS ${name}`);};
 const entries=getEntries();const paths=['/','/about/',...entries.map(x=>`/${x.slug}/`)];const entryCount=entries.length;
