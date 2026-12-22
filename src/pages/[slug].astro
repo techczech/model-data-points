@@ -11,7 +11,7 @@ const parts = entry.slug === 'anagram-pangram'
   : [html];
 ---
 <BaseLayout title={`${entry.title} · ${NAME}`} description={entry.headline} entry={entry} cite>
-  <main id="main" class="wrap entry" style="padding-top:2.5rem">
+  <main id="main" class="wrap entry" style="padding-top:.5rem">
     {parts.map((part, i) => i % 2 ? <AnagramFigure marker={part} /> : <Fragment set:html={part} />)}
   </main>
 </BaseLayout>

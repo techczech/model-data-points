@@ -1,11 +1,11 @@
-// web-design-elements kit: search.ts v1
+// web-design-elements kit: search.ts v3
 // Building blocks for the site search dialog: accent folding, an all-terms match, safe highlighting, a tiny
 // DOM builder and listbox keyboard navigation for a combobox input. The site keeps its own index shape,
 // grouping and row layout; results are built as DOM nodes, never as HTML strings.
 import { scrollIntoViewSafe } from "./motion";
 
-/** Lower-case and strip combining accents, so "lukes" finds "Lukeš". */
-export const fold = (s: string): string => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Lower-case and strip combining accents, so "lukes" finds "Lukeš". Ø needs an explicit mapping for Basbøll. */
+export const fold = (s: string): string => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ø/g, "o");
 
 export const terms = (q: string): string[] => fold(q).split(/\s+/).filter(Boolean);
 
@@ -69,12 +69,22 @@ export function listboxNav(input: HTMLInputElement, list: HTMLElement, optionSel
 }
 
 const cache = new Map<string, Promise<unknown>>();
-/** Fetches a JSON index once per page. A failed fetch is not cached, so the next open retries. */
-export function loadJSON<T>(url: string): Promise<T> {
-  if (!cache.has(url)) {
-    const p = fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
-    p.catch(() => cache.delete(url));
-    cache.set(url, p);
+/** Share a fetch, but let each site check its own index. Retry even valid JSON from the wrong route. */
+export async function loadJSON<T>(url: string, valid?: (data: unknown) => boolean): Promise<T> {
+  let pending = cache.get(url);
+  if (!pending) {
+    pending = fetch(url, { cache: "no-cache" }).then((response) => {
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      return response.json();
+    });
+    cache.set(url, pending);
   }
-  return cache.get(url) as Promise<T>;
+  try {
+    const data = await pending;
+    if (valid && !valid(data)) throw new Error(`${url}: unexpected search index format`);
+    return data as T;
+  } catch (error) {
+    if (cache.get(url) === pending) cache.delete(url);
+    throw error;
+  }
 }

@@ -13,3 +13,6 @@ const dest=join(ROOT,'.generated/public');rmSync(dest,{recursive:true,force:true
 for(const asset of ['style.css','filters.js','copy.js','_headers'])cpSync(join(ROOT,'scripts/assets',asset),join(dest,asset));
 for(const source of data){mkdirSync(join(dest,'data'),{recursive:true});cpSync(join(ROOT,source),join(dest,'data',basename(source)));}
 console.log(`Prepared ${entries.length} entries and ${data.length} data downloads; validation/privacy passed.`);
+
+// A cached page may still request these content-addressed assets from the preceding release.
+cpSync(join(ROOT,'scripts/assets/_astro'),join(dest,'_astro'),{recursive:true});
